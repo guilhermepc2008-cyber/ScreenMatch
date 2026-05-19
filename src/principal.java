@@ -1,12 +1,14 @@
+import br.com.filme.modelos.Filme;
+
 import java.util.Scanner;
 
 public class principal {
    public static void main() {
         Filme meuFilme = new Filme();
-        meuFilme.nome = "Rio 2";
-        meuFilme.anoDeLancamento = 2022;
-        meuFilme.duracao = 120;
-        meuFilme.incluido = true;
+        meuFilme.setNome("Rio 2");
+        meuFilme.setAnoDeLancamento(2022);
+        meuFilme.setDuracao(120);
+
 
         meuFilme.exibifichatecnica();
 
