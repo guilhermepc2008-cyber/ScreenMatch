@@ -16,8 +16,8 @@ public class principal {
 
        meuFilme.avalia(leitura.nextInt());
 
-       System.out.println(meuFilme.somaDasAva);
-       System.out.println(meuFilme.fazmedia());
+      System.out.println(meuFilme.fazmedia());
+       System.out.println("O TOTAL DE AVALIAÇÕES QUE ESSE FILME TEM É: " + meuFilme.retornarTotaldeAvaliacao());
 
     }
 }

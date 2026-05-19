@@ -2,9 +2,9 @@ public class Filme {
     String nome;
     int anoDeLancamento;
     boolean incluido;
-    double somaDasAva;
-    int totalavaliacao = 0;
     int duracao;
+    private double somaDasAva;
+    private int totalavaliacao = 0;
 
     void exibifichatecnica(){
         System.out.println("Nome do Filme " +nome);
@@ -18,4 +18,10 @@ public class Filme {
     double fazmedia(){
         return somaDasAva/totalavaliacao;
     }
+
+    int retornarTotaldeAvaliacao(){
+       return totalavaliacao;
+    }
+
+
 }
