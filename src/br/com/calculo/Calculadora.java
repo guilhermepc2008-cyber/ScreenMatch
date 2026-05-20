@@ -4,7 +4,7 @@ import br.com.filme.modelos.Filme;
 import br.com.filme.modelos.Serie;
 import br.com.filme.modelos.Titulo;
 
-public class Calculadora {
+public class Calculadora{
     private int somador;
 
     public int getSomador() {
@@ -14,6 +14,7 @@ public class Calculadora {
     public void inclui(Titulo t){
         somador =  somador + t.getDuracao();
     }
+
 
 
 
