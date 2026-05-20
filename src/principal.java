@@ -1,3 +1,4 @@
+import br.com.calculo.Calculadora;
 import br.com.filme.modelos.Filme;
 import br.com.filme.modelos.Serie;
 
@@ -31,6 +32,14 @@ public class principal {
        onePiece.setAtiva(true);
        onePiece.setEpisodioTemporadao(100);
        onePiece.setMinutoEpisodio(25);
+       onePiece.avalia(10);
+       System.out.println(  onePiece.getDuracao());
+       Calculadora calcula = new Calculadora();
+       calcula.inclui(meuFilme);
+       calcula.inclui(onePiece);
+       System.out.println(calcula.getSomador());
+
+
 
     }
 }

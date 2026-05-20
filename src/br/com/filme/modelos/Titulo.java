@@ -46,4 +46,8 @@ public class Titulo {
     public void setIncluido(boolean incluido) {
         this.incluido = incluido;
     }
+
+    public int getDuracao() {
+        return duracao;
+    }
 }

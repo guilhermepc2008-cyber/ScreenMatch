@@ -37,4 +37,11 @@ public class Serie extends Titulo {
     public void setMinutoEpisodio(int minutoEpisodio) {
         this.minutoEpisodio = minutoEpisodio;
     }
+
+    @Override
+    public int getDuracao() {
+        return temporada * episodioTemporadao * minutoEpisodio;
+    }
+
+
 }
