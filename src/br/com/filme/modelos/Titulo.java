@@ -1,0 +1,49 @@
+package br.com.filme.modelos;
+
+public class Titulo {
+    private String nome;
+    private int anoDeLancamento;
+    boolean incluido;
+    private int duracao;
+    private double somaDasAva;
+    private int totalavaliacao = 0;
+
+    public void exibifichatecnica(){
+        System.out.println("Nome do filme é " + nome);
+        System.out.println("ANo de lançamento: "+ anoDeLancamento);
+        if(incluido == true){
+            System.out.println("ESSE FILME ESTA CONTIDO NO PLANO");
+            return;
+        }
+        System.out.println("ESSE FILME NÃO ESTA CONTIDO NO PLANO");
+
+    }
+    public  void avalia(double notas){
+        somaDasAva += notas;
+        totalavaliacao++;
+    }
+
+    public double fazmedia(){
+        return somaDasAva/totalavaliacao;
+    }
+
+    public int retornarTotaldeAvaliacao(){
+        return totalavaliacao;
+    }
+
+    public void setNome(String nomes){
+        nome = nomes;
+    }
+
+    public void setAnoDeLancamento(int an){
+        anoDeLancamento = an;
+    }
+
+    public void setDuracao(int du){
+        duracao = du;
+    }
+
+    public void setIncluido(boolean incluido) {
+        this.incluido = incluido;
+    }
+}

@@ -1,4 +1,5 @@
 import br.com.filme.modelos.Filme;
+import br.com.filme.modelos.Serie;
 
 import java.util.Scanner;
 
@@ -8,6 +9,7 @@ public class principal {
         meuFilme.setNome("Rio 2");
         meuFilme.setAnoDeLancamento(2022);
         meuFilme.setDuracao(120);
+        meuFilme.setIncluido(true);
 
 
         meuFilme.exibifichatecnica();
@@ -20,6 +22,15 @@ public class principal {
 
       System.out.println(meuFilme.fazmedia());
        System.out.println("O TOTAL DE AVALIAÇÕES QUE ESSE FILME TEM É: " + meuFilme.retornarTotaldeAvaliacao());
+
+       Serie onePiece = new Serie();
+       onePiece.setNome("One Piece");
+       onePiece.setAnoDeLancamento(1990);
+       onePiece.setIncluido(true);
+       onePiece.setTemporada(10);
+       onePiece.setAtiva(true);
+       onePiece.setEpisodioTemporadao(100);
+       onePiece.setMinutoEpisodio(25);
 
     }
 }
