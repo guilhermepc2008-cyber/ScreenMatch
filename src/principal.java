@@ -1,4 +1,5 @@
 import br.com.calculo.Calculadora;
+import br.com.calculo.FiltroRecomendacao;
 import br.com.filme.modelos.Filme;
 import br.com.filme.modelos.Serie;
 
@@ -38,6 +39,14 @@ public class principal {
        calcula.inclui(meuFilme);
        calcula.inclui(onePiece);
        System.out.println(calcula.getSomador());
+       onePiece.ep.setNumero(1);
+       onePiece.ep.setClassificacao(5);
+       System.out.println(onePiece.ep.getClassificacao());
+       Serie Naruto =  new Serie();
+       Naruto.ep.setClassificacao(3);
+       System.out.println(    Naruto.ep.getClassificacao());
+       FiltroRecomendacao filto = new FiltroRecomendacao();
+       filto.filtra(onePiece.ep);
 
 
 

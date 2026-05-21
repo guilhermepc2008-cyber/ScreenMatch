@@ -4,18 +4,24 @@ import br.com.calculo.Classificação;
 
 public class Filme extends Titulo implements Classificação {
   private String diretor;
+  private  int qtdEstrela;
 
-    public String getDiretor() {
-        return diretor;
-    }
+  public String getDiretor() {
+    return diretor;
+  }
 
-    public void setDiretor(String diretor) {
-        this.diretor = diretor;
-    }
+  public void setDiretor(String diretor) {
+    this.diretor = diretor;
+  }
 
 
-    @Override
-    public int getClassificacao() {
-        return 0;
-    }
+  @Override
+  public void setClassificacao(int valor) {
+    qtdEstrela = valor;
+  }
+
+  @Override
+  public int getClassificacao() {
+    return qtdEstrela;
+  }
 }

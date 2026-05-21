@@ -5,6 +5,7 @@ public class Serie extends Titulo {
     private boolean ativa;
     private int episodioTemporadao;
     private int minutoEpisodio;
+    public Episodio ep = new Episodio();
 
     public int getTemporada() {
         return temporada;

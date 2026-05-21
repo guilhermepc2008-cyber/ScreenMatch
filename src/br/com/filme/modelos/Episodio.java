@@ -1,9 +1,12 @@
 package br.com.filme.modelos;
 
-public class Episodio {
+import br.com.calculo.Classificação;
+
+public class Episodio  implements Classificação {
     private int numero;
     private String NomeEpisodio;
-    private Serie seria;
+    private  int qtdEstrela;
+
 
 
     public int getNumero() {
@@ -22,11 +25,16 @@ public class Episodio {
         NomeEpisodio = nomeEpisodio;
     }
 
-    public Serie getSeria() {
-        return seria;
+
+    @Override
+    public void setClassificacao(int valor) {
+        qtdEstrela = valor;
     }
 
-    public void setSeria(Serie seria) {
-        this.seria = seria;
+    @Override
+    public int getClassificacao() {
+        return qtdEstrela;
     }
+
+
 }
