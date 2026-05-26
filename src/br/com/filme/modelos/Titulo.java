@@ -27,6 +27,10 @@ public class Titulo {
         return somaDasAva/totalavaliacao;
     }
 
+    public int getAnoDeLancamento() {
+        return anoDeLancamento;
+    }
+
     public int retornarTotaldeAvaliacao(){
         return totalavaliacao;
     }

@@ -6,6 +6,10 @@ public class Filme extends Titulo implements Classificação {
   private String diretor;
   private  int qtdEstrela;
 
+  public Filme(String nome) {
+    this.setNome(nome);
+  }
+
   public String getDiretor() {
     return diretor;
   }
@@ -24,4 +28,11 @@ public class Filme extends Titulo implements Classificação {
   public int getClassificacao() {
     return qtdEstrela;
   }
+
+  @Override
+  public String toString() {
+    return "Filme " + this.getNome() + " (" + this.getAnoDeLancamento() + ")";
+  }
 }
+
+

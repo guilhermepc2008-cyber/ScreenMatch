@@ -8,7 +8,7 @@ import java.util.Scanner;
 
 public class principal {
    public static void main(String[] args) {
-        Filme meuFilme = new Filme();
+        Filme meuFilme = new Filme("O Mundo Mágico");
         meuFilme.setNome("Rio 2");
         meuFilme.setAnoDeLancamento(2022);
         meuFilme.setDuracao(120);
@@ -49,8 +49,7 @@ public class principal {
        FiltroRecomendacao filto = new FiltroRecomendacao();
        filto.filtra(onePiece.ep);
 
-       var OmundoMágico = new Filme();
-       OmundoMágico.setNome("O Mundo Mágico");
+       var OmundoMágico = new Filme("O mundo mágico");
        OmundoMágico.setDuracao(200);
        OmundoMágico.setAnoDeLancamento(2026);
        OmundoMágico.avalia(10);
@@ -60,9 +59,7 @@ public class principal {
        listadeFilmes.add(meuFilme);
        System.out.println(listadeFilmes.get(0).getNome());
        System.out.println("O TAMANHO DA NOSSA LISTA É: " + listadeFilmes.size());
-
-
-
+       System.out.println(listadeFilmes);
 
 
     }
