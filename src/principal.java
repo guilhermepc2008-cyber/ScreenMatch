@@ -3,10 +3,11 @@ import br.com.calculo.FiltroRecomendacao;
 import br.com.filme.modelos.Filme;
 import br.com.filme.modelos.Serie;
 
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class principal {
-   public static void main() {
+   public static void main(String[] args) {
         Filme meuFilme = new Filme();
         meuFilme.setNome("Rio 2");
         meuFilme.setAnoDeLancamento(2022);
@@ -47,6 +48,20 @@ public class principal {
        System.out.println(    Naruto.ep.getClassificacao());
        FiltroRecomendacao filto = new FiltroRecomendacao();
        filto.filtra(onePiece.ep);
+
+       var OmundoMágico = new Filme();
+       OmundoMágico.setNome("O Mundo Mágico");
+       OmundoMágico.setDuracao(200);
+       OmundoMágico.setAnoDeLancamento(2026);
+       OmundoMágico.avalia(10);
+
+       ArrayList<Filme> listadeFilmes = new ArrayList<>();
+       listadeFilmes.add(OmundoMágico);
+       listadeFilmes.add(meuFilme);
+       System.out.println(listadeFilmes.get(0).getNome());
+       System.out.println("O TAMANHO DA NOSSA LISTA É: " + listadeFilmes.size());
+
+
 
 
 

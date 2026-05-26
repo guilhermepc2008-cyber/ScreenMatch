@@ -50,4 +50,8 @@ public class Titulo {
     public int getDuracao() {
         return duracao;
     }
+
+    public String getNome() {
+        return nome;
+    }
 }
