@@ -7,6 +7,10 @@ public class Serie extends Titulo {
     private int minutoEpisodio;
     public Episodio ep = new Episodio();
 
+    public Serie(String nome, int anoDeLancamento) {
+        super(nome, anoDeLancamento);
+    }
+
     public int getTemporada() {
         return temporada;
     }
@@ -44,5 +48,9 @@ public class Serie extends Titulo {
         return temporada * episodioTemporadao * minutoEpisodio;
     }
 
-
+    @Override
+    public String toString() {
+        return "NOME: " + getNome() + " " +
+                "ANO DE LANÇAMENTO:" + getAnoDeLancamento();
+    }
 }

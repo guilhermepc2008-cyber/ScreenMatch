@@ -8,6 +8,11 @@ public class Titulo {
     private double somaDasAva;
     private int totalavaliacao = 0;
 
+    public Titulo(String nome, int anoDeLancamento) {
+        this.nome = nome;
+        this.anoDeLancamento = anoDeLancamento;
+    }
+
     public void exibifichatecnica(){
         System.out.println("Nome do filme é " + nome);
         System.out.println("ANo de lançamento: "+ anoDeLancamento);
@@ -21,6 +26,10 @@ public class Titulo {
     public  void avalia(double notas){
         somaDasAva += notas;
         totalavaliacao++;
+    }
+
+    public double getSomaDasAva() {
+        return somaDasAva;
     }
 
     public double fazmedia(){

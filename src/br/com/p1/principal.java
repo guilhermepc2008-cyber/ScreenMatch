@@ -1,3 +1,5 @@
+package br.com.p1;
+
 import br.com.calculo.Calculadora;
 import br.com.calculo.FiltroRecomendacao;
 import br.com.filme.modelos.Filme;
@@ -8,9 +10,7 @@ import java.util.Scanner;
 
 public class principal {
    public static void main(String[] args) {
-        Filme meuFilme = new Filme("O Mundo Mágico");
-        meuFilme.setNome("Rio 2");
-        meuFilme.setAnoDeLancamento(2022);
+        Filme meuFilme = new Filme("Rio 2", 2022);
         meuFilme.setDuracao(120);
         meuFilme.setIncluido(true);
 
@@ -26,9 +26,9 @@ public class principal {
       System.out.println(meuFilme.fazmedia());
        System.out.println("O TOTAL DE AVALIAÇÕES QUE ESSE FILME TEM É: " + meuFilme.retornarTotaldeAvaliacao());
 
-       Serie onePiece = new Serie();
-       onePiece.setNome("One Piece");
-       onePiece.setAnoDeLancamento(1990);
+       Serie onePiece = new Serie("One Piece", 1990);
+
+
        onePiece.setIncluido(true);
        onePiece.setTemporada(10);
        onePiece.setAtiva(true);
@@ -43,15 +43,14 @@ public class principal {
        onePiece.ep.setNumero(1);
        onePiece.ep.setClassificacao(5);
        System.out.println(onePiece.ep.getClassificacao());
-       Serie Naruto =  new Serie();
+       Serie Naruto =  new Serie("Naruto", 1800);
        Naruto.ep.setClassificacao(3);
        System.out.println(    Naruto.ep.getClassificacao());
        FiltroRecomendacao filto = new FiltroRecomendacao();
        filto.filtra(onePiece.ep);
 
-       var OmundoMágico = new Filme("O mundo mágico");
+       var OmundoMágico = new Filme("O mundo mágico", 2026);
        OmundoMágico.setDuracao(200);
-       OmundoMágico.setAnoDeLancamento(2026);
        OmundoMágico.avalia(10);
 
        ArrayList<Filme> listadeFilmes = new ArrayList<>();
