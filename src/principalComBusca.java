@@ -13,15 +13,14 @@ public class principalComBusca {
       String titulo = leitura.nextLine();
       String endereco ="https://www.omdbapi.com/?t=" + titulo + "&apikey=" + minhachave;
 
-      HttpClient client = HttpClient.newHttpClient();
-      HttpRequest request = HttpRequest.newBuilder()
-              .uri(URI.create(endereco))
-              .build();
+    HttpClient carteiro = HttpClient.newHttpClient();
+    HttpRequest pacote = HttpRequest.newBuilder().uri(URI.create(endereco)).build();
+    HttpResponse<String> retorno = carteiro.send(pacote, HttpResponse.BodyHandlers.ofString());
 
-      HttpResponse<String> response = client
-              .send(request, HttpResponse.BodyHandlers.ofString());
 
-      System.out.println(response.body());
+      System.out.println(retorno.body());
+
+
 
 
     }
