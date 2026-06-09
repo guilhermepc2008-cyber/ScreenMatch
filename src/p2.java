@@ -5,6 +5,7 @@ import br.com.filme.modelos.Titulo;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
+import java.util.List;
 
 public class p2 {
     public static void main() {
@@ -16,7 +17,7 @@ public class p2 {
         Naruto.avalia(8);
         Serie onePiece = new Serie("One Piece", 1990);
         onePiece.avalia(10);
-        ArrayList<Titulo> listadeFilmes = new ArrayList<>();
+        List<Titulo> listadeFilmes = new ArrayList<>();
         listadeFilmes.add(OmundoMágico);
         listadeFilmes.add(meuFilme);
         listadeFilmes.add(onePiece);
@@ -37,6 +38,8 @@ public class p2 {
         System.out.println(autores);
         Collections.sort(autores);
         System.out.println(autores);
+        Collections.sort(listadeFilmes);
+        System.out.println(listadeFilmes);
 
 
 

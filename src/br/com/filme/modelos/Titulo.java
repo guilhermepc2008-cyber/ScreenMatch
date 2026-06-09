@@ -2,7 +2,7 @@ package br.com.filme.modelos;
 
 import com.google.gson.annotations.SerializedName;
 
-public class Titulo {
+public class Titulo implements  Comparable<Titulo>{
     @SerializedName("Title")
     private String nome;
     @SerializedName("Year")
@@ -84,5 +84,10 @@ public class Titulo {
                 "anoDeLancamento=" + anoDeLancamento +
                 ", nome='" + nome + '\'' +
                 '}';
+    }
+
+    @Override
+    public int compareTo(Titulo o) {
+        return this.getAnoDeLancamento();
     }
 }
