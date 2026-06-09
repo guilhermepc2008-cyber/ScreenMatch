@@ -19,7 +19,8 @@ public class Titulo {
 
     public Titulo(ombd Omdb) {
         this.nome = Omdb.title();
-        this.anoDeLancamento = Integer.parseInt(Omdb.year());
+        this.anoDeLancamento = Integer.valueOf(Omdb.year());
+        this.duracao = Integer.valueOf(Omdb.runtime().substring(0,2));
     }
 
     public void exibifichatecnica(){

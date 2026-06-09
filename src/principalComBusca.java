@@ -24,7 +24,7 @@ public class principalComBusca {
     HttpResponse<String> retorno = carteiro.send(pacote, HttpResponse.BodyHandlers.ofString());
       System.out.println(retorno.body());
 
-      Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
+      Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
       ombd  OMDB = gson.fromJson(retorno.body(), ombd.class);
       Titulo meuT = new Titulo(OMDB);
       System.out.println(meuT);
