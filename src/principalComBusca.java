@@ -26,7 +26,8 @@ public class principalComBusca {
 
       Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
       ombd  OMDB = gson.fromJson(retorno.body(), ombd.class);
-      System.out.println(OMDB);
+      Titulo meuT = new Titulo(OMDB);
+      System.out.println(meuT);
 
 
 

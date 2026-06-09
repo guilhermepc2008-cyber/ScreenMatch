@@ -17,6 +17,11 @@ public class Titulo {
         this.anoDeLancamento = anoDeLancamento;
     }
 
+    public Titulo(ombd Omdb) {
+        this.nome = Omdb.title();
+        this.anoDeLancamento = Integer.parseInt(Omdb.year());
+    }
+
     public void exibifichatecnica(){
         System.out.println("Nome do filme é " + nome);
         System.out.println("ANo de lançamento: "+ anoDeLancamento);
