@@ -12,25 +12,30 @@ import java.net.http.HttpResponse;
 import java.util.Scanner;
 
 public class principalComBusca {
-  public   static void main() throws Exception {
-      Scanner leitura = new Scanner(System.in);
-      String minhachave =   System.getenv("APIKEY");
-      System.out.println("QUAL FILME VOCÊ DESEJA VER?");
-      String titulo = leitura.nextLine();
-      String endereco ="https://www.omdbapi.com/?t=" + titulo + "&apikey=" + minhachave;
+    public static void main() throws Exception {
+        Scanner leitura = new Scanner(System.in);
+        String minhachave = System.getenv("APIKEY");
+        System.out.println("QUAL FILME VOCÊ DESEJA VER?");
+        String titulo = leitura.nextLine();
+        String endereco = "https://www.omdbapi.com/?t=" + titulo + "&apikey=" + minhachave;
 
-    HttpClient carteiro = HttpClient.newHttpClient();
-    HttpRequest pacote = HttpRequest.newBuilder().uri(URI.create(endereco)).build();
-    HttpResponse<String> retorno = carteiro.send(pacote, HttpResponse.BodyHandlers.ofString());
-      System.out.println(retorno.body());
-
-      Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
-      ombd  OMDB = gson.fromJson(retorno.body(), ombd.class);
-      Titulo meuT = new Titulo(OMDB);
-      System.out.println(meuT);
+        HttpClient carteiro = HttpClient.newHttpClient();
+        HttpRequest pacote = HttpRequest.newBuilder().uri(URI.create(endereco)).build();
+        HttpResponse<String> retorno = carteiro.send(pacote, HttpResponse.BodyHandlers.ofString());
 
 
-
+        Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
+        ombd OMDB = gson.fromJson(retorno.body(), ombd.class);
+        try {
+            Titulo meuT = new Titulo(OMDB);
+            System.out.println(meuT);
+        } catch (NumberFormatException e) {
+            System.out.println("Ocorreu um erro");
+            System.out.println(e.getMessage());
+        }
+        finally {
+            System.out.println("PROGRAMA FINALIZADO");
+        }
 
 
 
