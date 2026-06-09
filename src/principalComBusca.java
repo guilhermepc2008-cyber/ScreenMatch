@@ -1,3 +1,9 @@
+import br.com.filme.modelos.Titulo;
+import br.com.filme.modelos.ombd;
+import com.google.gson.FieldNamingPolicy;
+import com.google.gson.Gson;
+import com.google.gson.GsonBuilder;
+
 import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
@@ -6,7 +12,7 @@ import java.net.http.HttpResponse;
 import java.util.Scanner;
 
 public class principalComBusca {
-  public   static void main() throws IOException, InterruptedException {
+  public   static void main() throws Exception {
       Scanner leitura = new Scanner(System.in);
       String minhachave =   System.getenv("APIKEY");
       System.out.println("QUAL FILME VOCÊ DESEJA VER?");
@@ -16,9 +22,13 @@ public class principalComBusca {
     HttpClient carteiro = HttpClient.newHttpClient();
     HttpRequest pacote = HttpRequest.newBuilder().uri(URI.create(endereco)).build();
     HttpResponse<String> retorno = carteiro.send(pacote, HttpResponse.BodyHandlers.ofString());
-
-
       System.out.println(retorno.body());
+
+      Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).create();
+      ombd  OMDB = gson.fromJson(retorno.body(), ombd.class);
+      System.out.println(OMDB);
+
+
 
 
 

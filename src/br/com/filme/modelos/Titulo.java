@@ -1,7 +1,11 @@
 package br.com.filme.modelos;
 
+import com.google.gson.annotations.SerializedName;
+
 public class Titulo {
+    @SerializedName("Title")
     private String nome;
+    @SerializedName("Year")
     private int anoDeLancamento;
     boolean incluido;
     private int duracao;
@@ -66,5 +70,13 @@ public class Titulo {
 
     public String getNome() {
         return nome;
+    }
+
+    @Override
+    public String toString() {
+        return "Titulo{" +
+                "anoDeLancamento=" + anoDeLancamento +
+                ", nome='" + nome + '\'' +
+                '}';
     }
 }
