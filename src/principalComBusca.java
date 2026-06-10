@@ -27,6 +27,7 @@ public class principalComBusca {
             HttpRequest pacote = HttpRequest.newBuilder().uri(URI.create(endereco)).build();
             HttpResponse<String> retorno = carteiro.send(pacote, HttpResponse.BodyHandlers.ofString());
 
+            System.out.println(retorno.body());
 
             Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
             ombd OMDB = gson.fromJson(retorno.body(), ombd.class);

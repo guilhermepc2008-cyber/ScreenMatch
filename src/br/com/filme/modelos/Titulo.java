@@ -20,7 +20,7 @@ public class Titulo implements  Comparable<Titulo>{
 
     public Titulo(ombd Omdb) {
         this.nome = Omdb.title();
-        if(Omdb.year() == null || Omdb.year().length() > 4){
+        if(Omdb.year() == null ||Omdb.year().length() > 4){
             throw new AnoInvalido("O ANO É INVÁLIDO");
         } else {
             this.anoDeLancamento = Integer.valueOf(Omdb.year());
