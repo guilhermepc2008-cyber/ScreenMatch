@@ -14,46 +14,55 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class principalComBusca {
     public static void main(String[] args) throws Exception {
         Scanner leitura = new Scanner(System.in);
         String minhachave = System.getenv("APIKEY");
-        System.out.println("QUAL FILME VOCÊ DESEJA VER?");
-        String titulo = URLEncoder.encode(leitura.nextLine(), StandardCharsets.UTF_8);
-        String endereco = "https://www.omdbapi.com/?t=" + titulo + "&apikey=" + minhachave;
-        try {
-            HttpClient carteiro = HttpClient.newHttpClient();
-            HttpRequest pacote = HttpRequest.newBuilder().uri(URI.create(endereco)).build();
-            HttpResponse<String> retorno = carteiro.send(pacote, HttpResponse.BodyHandlers.ofString());
+        List<Titulo> listatitulos = new ArrayList<>();
+        String titulo = "";
+        while (true) {
+            System.out.println("QUAL FILME VOCÊ DESEJA VER?");
+            titulo = URLEncoder.encode(leitura.nextLine(), StandardCharsets.UTF_8);
+            if(titulo.equalsIgnoreCase("Sair")){
+                break;
+            }
+            String endereco = "https://www.omdbapi.com/?t=" + titulo + "&apikey=" + minhachave;
+            try {
+                HttpClient carteiro = HttpClient.newHttpClient();
+                HttpRequest pacote = HttpRequest.newBuilder().uri(URI.create(endereco)).build();
+                HttpResponse<String> retorno = carteiro.send(pacote, HttpResponse.BodyHandlers.ofString());
 
-            System.out.println(retorno.body());
+                System.out.println(retorno.body());
 
-            Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
-            ombd OMDB = gson.fromJson(retorno.body(), ombd.class);
-            //   try {
-            FileWriter escrita = new FileWriter("Títulos.txt");
-            Titulo meuT = new Titulo(OMDB);
-          escrita.write(meuT.toString());
-          escrita.close();
-            System.out.println(meuT);
-        } catch (NumberFormatException z) {
-            System.out.println("Ocorreu um erro");
-            System.out.println(z.getMessage());
-        } catch (IllegalArgumentException a) {
-            System.out.println("Erro na Busca");
-        } catch ( AnoInvalido a){
-            System.out.println(a.getMessage());
+                Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
+                ombd OMDB = gson.fromJson(retorno.body(), ombd.class);
+                //   try {
+                FileWriter escrita = new FileWriter("Títulos.txt");
+                Titulo meuT = new Titulo(OMDB);
+                listatitulos.add(meuT);
+                escrita.write(meuT.toString());
+                escrita.close();
+                System.out.println(meuT);
+            } catch (NumberFormatException z) {
+                System.out.println("Ocorreu um erro");
+                System.out.println(z.getMessage());
+            } catch (IllegalArgumentException a) {
+                System.out.println("Erro na Busca");
+            } catch (AnoInvalido a) {
+                System.out.println(a.getMessage());
+            } catch (SemAnoEstabelecido s) {
+                System.out.println(s.getMessage());
+            } finally {
+                System.out.println("PROGRAMA FINALIZADO");
+            }
+
+
         }
-        catch (SemAnoEstabelecido s){
-            System.out.println(s.getMessage());
-        }
-        finally{
-            System.out.println("PROGRAMA FINALIZADO");
-        }
-
-
+        System.out.println(listatitulos);
     }
 
 }
