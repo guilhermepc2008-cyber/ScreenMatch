@@ -24,6 +24,7 @@ public class principalComBusca {
         String minhachave = System.getenv("APIKEY");
         List<Titulo> listatitulos = new ArrayList<>();
         String titulo = "";
+        Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
         while (true) {
             System.out.println("QUAL FILME VOCÊ DESEJA VER?");
             titulo = URLEncoder.encode(leitura.nextLine(), StandardCharsets.UTF_8);
@@ -38,14 +39,11 @@ public class principalComBusca {
 
                 System.out.println(retorno.body());
 
-                Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
+
                 ombd OMDB = gson.fromJson(retorno.body(), ombd.class);
                 //   try {
-                FileWriter escrita = new FileWriter("Títulos.txt");
                 Titulo meuT = new Titulo(OMDB);
                 listatitulos.add(meuT);
-                escrita.write(meuT.toString());
-                escrita.close();
                 System.out.println(meuT);
             } catch (NumberFormatException z) {
                 System.out.println("Ocorreu um erro");
@@ -62,6 +60,9 @@ public class principalComBusca {
 
 
         }
+        FileWriter escrita = new FileWriter("titulos.json");
+        escrita.write(gson.toJson(listatitulos));
+        escrita.close();
         System.out.println(listatitulos);
     }
 
