@@ -24,7 +24,7 @@ public class principalComBusca {
         String minhachave = System.getenv("APIKEY");
         List<Titulo> listatitulos = new ArrayList<>();
         String titulo = "";
-        Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
+        Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setPrettyPrinting().setLenient().create();
         while (true) {
             System.out.println("QUAL FILME VOCÊ DESEJA VER?");
             titulo = URLEncoder.encode(leitura.nextLine(), StandardCharsets.UTF_8);
