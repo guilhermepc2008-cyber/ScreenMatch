@@ -1,3 +1,4 @@
+import br.com.filme.excecao.AnoInvalido;
 import br.com.filme.modelos.Titulo;
 import br.com.filme.modelos.ombd;
 import com.google.gson.FieldNamingPolicy;
@@ -18,7 +19,7 @@ public class principalComBusca {
         Scanner leitura = new Scanner(System.in);
         String minhachave = System.getenv("APIKEY");
         System.out.println("QUAL FILME VOCÊ DESEJA VER?");
-        String titulo = leitura.nextLine();
+        String titulo = URLEncoder.encode(leitura.nextLine(), StandardCharsets.UTF_8);
         String endereco = "https://www.omdbapi.com/?t=" + titulo + "&apikey=" + minhachave;
         try {
             HttpClient carteiro = HttpClient.newHttpClient();
@@ -34,15 +35,16 @@ public class principalComBusca {
         } catch (NumberFormatException e) {
             System.out.println("Ocorreu um erro");
             System.out.println(e.getMessage());
-        } catch (IllegalArgumentException a){
+        } catch (IllegalArgumentException a) {
             System.out.println("Erro na Busca");
+        } catch ( AnoInvalido a){
             System.out.println(a.getMessage());
         }
-        finally {
+        finally{
             System.out.println("PROGRAMA FINALIZADO");
         }
 
 
-
     }
+
 }

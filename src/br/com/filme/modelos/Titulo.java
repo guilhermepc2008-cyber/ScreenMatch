@@ -1,11 +1,11 @@
 package br.com.filme.modelos;
 
+import br.com.filme.excecao.AnoInvalido;
 import com.google.gson.annotations.SerializedName;
 
 public class Titulo implements  Comparable<Titulo>{
-    @SerializedName("Title")
+
     private String nome;
-    @SerializedName("Year")
     private int anoDeLancamento;
     boolean incluido;
     private int duracao;
@@ -19,8 +19,17 @@ public class Titulo implements  Comparable<Titulo>{
 
     public Titulo(ombd Omdb) {
         this.nome = Omdb.title();
-        this.anoDeLancamento = Integer.valueOf(Omdb.year());
+        if(Omdb.year().length() > 4){
+            throw new AnoInvalido("ESSE ANO POSSUI MAIS DE 4 CARCTERES");
+        } else {
+            this.anoDeLancamento = Integer.valueOf(Omdb.year());
+        }
+        if(Omdb.runtime().equalsIgnoreCase("N/A")){
+            this.duracao = 0;
+        }
+        else {
         this.duracao = Integer.valueOf(Omdb.runtime().substring(0,2));
+        }
     }
 
     public void exibifichatecnica(){
@@ -88,6 +97,6 @@ public class Titulo implements  Comparable<Titulo>{
 
     @Override
     public int compareTo(Titulo o) {
-        return this.getAnoDeLancamento();
+        return this.getNome().compareTo(o.getNome());
     }
 }

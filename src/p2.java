@@ -2,10 +2,7 @@ import br.com.filme.modelos.Filme;
 import br.com.filme.modelos.Serie;
 import br.com.filme.modelos.Titulo;
 
-import java.util.ArrayList;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
+import java.util.*;
 
 public class p2 {
     public static void main() {
@@ -39,6 +36,9 @@ public class p2 {
         Collections.sort(autores);
         System.out.println(autores);
         Collections.sort(listadeFilmes);
+        System.out.println(listadeFilmes);
+        System.out.println("COMPARAÇÃO FEITA POR  ANO");
+        listadeFilmes.sort(Comparator.comparing(Titulo::getAnoDeLancamento).reversed());
         System.out.println(listadeFilmes);
 
 
