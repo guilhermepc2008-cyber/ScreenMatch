@@ -1,6 +1,7 @@
 package br.com.filme.modelos;
 
 import br.com.filme.excecao.AnoInvalido;
+import br.com.filme.excecao.SemAnoEstabelecido;
 import com.google.gson.annotations.SerializedName;
 
 public class Titulo implements  Comparable<Titulo>{
@@ -19,13 +20,13 @@ public class Titulo implements  Comparable<Titulo>{
 
     public Titulo(ombd Omdb) {
         this.nome = Omdb.title();
-        if(Omdb.year().length() > 4){
-            throw new AnoInvalido("ESSE ANO POSSUI MAIS DE 4 CARCTERES");
+        if(Omdb.year() == null || Omdb.year().length() > 4){
+            throw new AnoInvalido("O ANO É INVÁLIDO");
         } else {
             this.anoDeLancamento = Integer.valueOf(Omdb.year());
         }
         if(Omdb.runtime().equalsIgnoreCase("N/A")){
-            this.duracao = 0;
+            throw new SemAnoEstabelecido("O SISTEMA ESTA PASSANDO UM TEMPO QUE NÃO EXISTE");
         }
         else {
         this.duracao = Integer.valueOf(Omdb.runtime().substring(0,2));

@@ -1,4 +1,5 @@
 import br.com.filme.excecao.AnoInvalido;
+import br.com.filme.excecao.SemAnoEstabelecido;
 import br.com.filme.modelos.Titulo;
 import br.com.filme.modelos.ombd;
 import com.google.gson.FieldNamingPolicy;
@@ -15,7 +16,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.Scanner;
 
 public class principalComBusca {
-    public static void main() throws Exception {
+    public static void main(String[] args) throws Exception {
         Scanner leitura = new Scanner(System.in);
         String minhachave = System.getenv("APIKEY");
         System.out.println("QUAL FILME VOCÊ DESEJA VER?");
@@ -32,13 +33,16 @@ public class principalComBusca {
             //   try {
             Titulo meuT = new Titulo(OMDB);
             System.out.println(meuT);
-        } catch (NumberFormatException e) {
+        } catch (NumberFormatException z) {
             System.out.println("Ocorreu um erro");
-            System.out.println(e.getMessage());
+            System.out.println(z.getMessage());
         } catch (IllegalArgumentException a) {
             System.out.println("Erro na Busca");
         } catch ( AnoInvalido a){
             System.out.println(a.getMessage());
+        }
+        catch (SemAnoEstabelecido s){
+            System.out.println(s.getMessage());
         }
         finally{
             System.out.println("PROGRAMA FINALIZADO");
