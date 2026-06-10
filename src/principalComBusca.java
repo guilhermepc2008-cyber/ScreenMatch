@@ -6,6 +6,7 @@ import com.google.gson.FieldNamingPolicy;
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
 
+import java.io.FileWriter;
 import java.io.IOException;
 import java.net.URI;
 import java.net.URLEncoder;
@@ -32,7 +33,10 @@ public class principalComBusca {
             Gson gson = new GsonBuilder().setFieldNamingPolicy(FieldNamingPolicy.UPPER_CAMEL_CASE).setLenient().create();
             ombd OMDB = gson.fromJson(retorno.body(), ombd.class);
             //   try {
+            FileWriter escrita = new FileWriter("Títulos.txt");
             Titulo meuT = new Titulo(OMDB);
+          escrita.write(meuT.toString());
+          escrita.close();
             System.out.println(meuT);
         } catch (NumberFormatException z) {
             System.out.println("Ocorreu um erro");
