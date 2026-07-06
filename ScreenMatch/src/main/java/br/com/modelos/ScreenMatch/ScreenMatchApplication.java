@@ -14,6 +14,7 @@ public class ScreenMatchApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		System.out.println("primeiro projeto spring");
+		System.out.println("oi");
+		ConsumoAPI.ObterDados("https://www.omdbapi.com/?i=tt3896198&apikey=a08dd756");
 	}
 }
