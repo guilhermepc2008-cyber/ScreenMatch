@@ -1,6 +1,8 @@
 package br.com.modelos.ScreenMatch;
 
+import br.com.modelos.ScreenMatch.Models.DataSerie;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
+import br.com.modelos.ScreenMatch.service.ConverteDadosSerie;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
@@ -15,7 +17,10 @@ public class ScreenMatchApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		System.out.println("oi");
-		ConsumoAPI.ObterDados("https://www.omdbapi.com/?t=divertidamente2&apikey=a08dd756");
+		String chave = System.getenv("APIKEY");
+		String json = ConsumoAPI.ObterDados("http://www.omdbapi.com/?t=Stranger+Things&apikey=a08dd756");
+		ConverteDadosSerie converte = new ConverteDadosSerie();
+		DataSerie serie1 = converte.obterDados(json, DataSerie.class);
+		System.out.println(serie1);
 	}
 }
