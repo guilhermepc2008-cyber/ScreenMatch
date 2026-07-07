@@ -18,7 +18,7 @@ public class ScreenMatchApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		String chave = System.getenv("APIKEY");
-		String json = ConsumoAPI.ObterDados("http://www.omdbapi.com/?t=Stranger+Things&apikey=a08dd756");
+		String json = ConsumoAPI.ObterDados("http://www.omdbapi.com/?t=Stranger+Things&apikey=" + chave);
 		ConverteDadosSerie converte = new ConverteDadosSerie();
 		DataSerie serie1 = converte.obterDados(json, DataSerie.class);
 		System.out.println(serie1);
