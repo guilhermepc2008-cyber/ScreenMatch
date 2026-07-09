@@ -1,5 +1,6 @@
 package br.com.modelos.ScreenMatch;
 
+import br.com.modelos.ScreenMatch.Models.DataEpisodeo;
 import br.com.modelos.ScreenMatch.Models.DataSerie;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDadosSerie;
@@ -18,9 +19,12 @@ public class ScreenMatchApplication implements CommandLineRunner {
 	@Override
 	public void run(String... args) throws Exception {
 		String chave = System.getenv("APIKEY");
-		String json = ConsumoAPI.ObterDados("http://www.omdbapi.com/?t=Stranger+Things&apikey=" + chave);
+		String json = ConsumoAPI.ObterDados("http://www.omdbapi.com/?t=Stranger+Things&season=1&episode=2&apikey=" + chave);
 		ConverteDadosSerie converte = new ConverteDadosSerie();
-		DataSerie serie1 = converte.obterDados(json, DataSerie.class);
+		DataSerie serie1 = converte.extrairDados(json, DataSerie.class);
 		System.out.println(serie1);
+		DataEpisodeo dados = converte.extrairDados(json, DataEpisodeo.class);
+		System.out.println(dados);
+
 	}
 }
