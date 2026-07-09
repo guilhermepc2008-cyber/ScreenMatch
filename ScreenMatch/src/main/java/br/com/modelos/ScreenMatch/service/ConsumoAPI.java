@@ -14,7 +14,7 @@ public class ConsumoAPI {
             HttpResponse<String> response = null;
             try {
                     response = carteiro.send(pacote, HttpResponse.BodyHandlers.ofString());
-                System.out.println(response.body());
+
         } catch (InterruptedException | IOException a){
             System.out.println("ERRO NA CONEXÃO COM O SERVIDOR");
         }
