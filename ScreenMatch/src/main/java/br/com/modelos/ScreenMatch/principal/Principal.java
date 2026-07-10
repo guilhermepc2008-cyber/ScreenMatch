@@ -1,11 +1,14 @@
 package br.com.modelos.ScreenMatch.principal;
 
 import br.com.modelos.ScreenMatch.Models.DataSerie;
+import br.com.modelos.ScreenMatch.Models.DateTemporada;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDadosSerie;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Scanner;
 
 public class Principal {
@@ -30,9 +33,22 @@ public class Principal {
         String json = ConsumoAPI.ObterDados(enderecoCompleto);
         DataSerie serie1 = converte.extrairDados(json, DataSerie.class);
         System.out.println(serie1);
+
+        List<DateTemporada> ListaTemporadas = new ArrayList<>();
+
+		System.out.println(" ");
+		for(int i = 1; i <= serie1.totalTemperodas(); i++){
+			String json2 = ConsumoAPI.ObterDados(ENDERECO1 + nomeSerie + "&season=" + i + ENDERECO2 + CHAVE);
+			DateTemporada temporada = converte.extrairDados(json2, DateTemporada.class);
+			ListaTemporadas.add(temporada);
+		}
+
+		ListaTemporadas.forEach(System.out::println);
         leitura.close();
+    }
+
 
 
     }
 
-}
+
