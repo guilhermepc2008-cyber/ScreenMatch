@@ -1,5 +1,6 @@
 package br.com.modelos.ScreenMatch.principal;
 
+import br.com.modelos.ScreenMatch.Models.DataEpisodeo;
 import br.com.modelos.ScreenMatch.Models.DataSerie;
 import br.com.modelos.ScreenMatch.Models.DateTemporada;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
@@ -31,19 +32,24 @@ public class Principal {
         String enderecoCompleto = ENDERECO1 + nomeSerie + ENDERECO2 + CHAVE;
 
         String json = ConsumoAPI.ObterDados(enderecoCompleto);
-        DataSerie serie1 = converte.extrairDados(json, DataSerie.class);
-        System.out.println(serie1);
+        DataSerie serie = converte.extrairDados(json, DataSerie.class);
+        System.out.println(serie);
 
         List<DateTemporada> ListaTemporadas = new ArrayList<>();
 
 		System.out.println(" ");
-		for(int i = 1; i <= serie1.totalTemperodas(); i++){
+		for(int i = 1; i <= serie.totalTemperodas(); i++){
 			String json2 = ConsumoAPI.ObterDados(ENDERECO1 + nomeSerie + "&season=" + i + ENDERECO2 + CHAVE);
 			DateTemporada temporada = converte.extrairDados(json2, DateTemporada.class);
 			ListaTemporadas.add(temporada);
 		}
 
-		ListaTemporadas.forEach(System.out::println);
+        ListaTemporadas.forEach(t -> {
+
+            System.out.println("TEMPORADA: " + t.NumeroTemperoda());
+
+            t.episodeos().forEach
+                (e -> System.out.println("NÚMERO DO EPISÓDEO: " + e.NumeroEpisodeo() + " NOME: "+  e.title()) );});
         leitura.close();
     }
 
