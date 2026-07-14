@@ -9,8 +9,10 @@ import br.com.modelos.ScreenMatch.service.ConverteDadosSerie;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class Principal {
     private  static Scanner leitura = new Scanner(System.in);
@@ -38,19 +40,43 @@ public class Principal {
         List<DateTemporada> ListaTemporadas = new ArrayList<>();
 
 		System.out.println(" ");
+
 		for(int i = 1; i <= serie.totalTemperodas(); i++){
 			String json2 = ConsumoAPI.ObterDados(ENDERECO1 + nomeSerie + "&season=" + i + ENDERECO2 + CHAVE);
 			DateTemporada temporada = converte.extrairDados(json2, DateTemporada.class);
 			ListaTemporadas.add(temporada);
 		}
 
+
+
         ListaTemporadas.forEach(t -> {
 
             System.out.println("TEMPORADA: " + t.NumeroTemperoda());
 
             t.episodeos().forEach
-                (e -> System.out.println("NÚMERO DO EPISÓDEO: " + e.NumeroEpisodeo() + " NOME: "+  e.title()) );});
+                (e -> System.out.println("NÚMERO DO EPISÓDEO: " + e.NumeroEpisodeo() + " NOME: "+  e.title()) );
+
+        });
+
+//        ListaTemporadas.forEach(t -> {
+//            System.out.println("TOP 5 EPISÓDEOS TA TEMPORADA: " + t.NumeroTemperoda());
+//
+//            t.episodeos().stream().filter((DataEpisodeo a ) -> !a.avaliacao().equalsIgnoreCase("n/a")).
+//                    sorted(Comparator.comparing((DataEpisodeo e) -> Double.parseDouble(e.avaliacao())).reversed())
+//                    .limit(5).forEach(System.out::println);
+//
+//        });
+
+        System.out.println(" ");
+        List<DataEpisodeo> dadosEpisodeos = ListaTemporadas.stream().flatMap(t -> t.episodeos().stream()).collect(Collectors.toList());
+        System.out.println(dadosEpisodeos);
+
+        dadosEpisodeos.stream().filter(e -> !e.avaliacao().equalsIgnoreCase("n/a")).sorted(Comparator.comparing
+                        ((DataEpisodeo e) -> Double.parseDouble(e.avaliacao()))
+                .reversed()).limit(5).forEach(System.out::println);
+
         leitura.close();
+
     }
 
 
