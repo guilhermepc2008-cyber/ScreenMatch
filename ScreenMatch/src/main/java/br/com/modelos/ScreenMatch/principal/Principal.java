@@ -28,6 +28,8 @@ public class Principal {
 
     private static ConverteDadosSerie  converte = new ConverteDadosSerie();
 
+    private static DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
 
     public static void  exibirMenu() throws Exception {
 
@@ -72,7 +74,6 @@ public class Principal {
 
         System.out.println(" ");
 //        List<DataEpisodeo> dadosEpisodeos = ListaTemporadas.stream().flatMap(t -> t.episodeos().stream()).collect(Collectors.toList());
-//        System.out.println(dadosEpisodeos);
 //
 //        dadosEpisodeos.stream().filter(e -> !e.avaliacao().equalsIgnoreCase("n/a")).sorted(Comparator.comparing
 //                        ((DataEpisodeo e) -> Double.parseDouble(e.avaliacao()))
@@ -92,12 +93,13 @@ public class Principal {
         episodeo.stream()
                 .filter(a -> a.getDataLancamento() != null && a.getDataLancamento()
                         .isAfter(dataBusca))
-                .forEach(e -> System.out.println(String.format("Temporada %02d | Episódio %02d - %-25s | Avaliação: %.1f | Lançamento: %s",
+                .forEach(e -> System.out.println(String.format("Temporada %02d | Episódio %02d - %-25s " +
+                                "| Avaliação: %.1f | Lançamento: %s",
                         e.getNumerotemporada(),
                         e.getNumeroEpisodeo(),
                         "\"" + e.getTitle() + "\"",
                         e.getAvaliacao(),
-                        e.getDataLancamento())));
+                        e.getDataLancamento().format(f))));
 
         leitura.close();
 
