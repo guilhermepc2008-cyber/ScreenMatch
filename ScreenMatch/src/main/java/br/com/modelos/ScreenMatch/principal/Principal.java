@@ -3,11 +3,14 @@ package br.com.modelos.ScreenMatch.principal;
 import br.com.modelos.ScreenMatch.Models.DataEpisodeo;
 import br.com.modelos.ScreenMatch.Models.DataSerie;
 import br.com.modelos.ScreenMatch.Models.DateTemporada;
+import br.com.modelos.ScreenMatch.Models.Episodio;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDadosSerie;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -68,12 +71,33 @@ public class Principal {
 //        });
 
         System.out.println(" ");
-        List<DataEpisodeo> dadosEpisodeos = ListaTemporadas.stream().flatMap(t -> t.episodeos().stream()).collect(Collectors.toList());
-        System.out.println(dadosEpisodeos);
+//        List<DataEpisodeo> dadosEpisodeos = ListaTemporadas.stream().flatMap(t -> t.episodeos().stream()).collect(Collectors.toList());
+//        System.out.println(dadosEpisodeos);
+//
+//        dadosEpisodeos.stream().filter(e -> !e.avaliacao().equalsIgnoreCase("n/a")).sorted(Comparator.comparing
+//                        ((DataEpisodeo e) -> Double.parseDouble(e.avaliacao()))
+//                .reversed()).limit(5).forEach(System.out::println);
 
-        dadosEpisodeos.stream().filter(e -> !e.avaliacao().equalsIgnoreCase("n/a")).sorted(Comparator.comparing
-                        ((DataEpisodeo e) -> Double.parseDouble(e.avaliacao()))
-                .reversed()).limit(5).forEach(System.out::println);
+        List<Episodio> episodeo =  ListaTemporadas.stream()
+                .flatMap(t -> t.episodeos()
+                        .stream().map(d -> new Episodio(t.NumeroTemperoda(), d ))).collect(Collectors.toList());
+
+       // episodeo.forEach(System.out::println);
+        System.out.println("\n");
+        System.out.println("A partir de que ano você deseja ver os episodeos? ");
+        var ano = leitura.nextInt();
+        leitura.nextLine();
+        LocalDate dataBusca = LocalDate.of(ano, 1, 1);
+
+        episodeo.stream()
+                .filter(a -> a.getDataLancamento() != null && a.getDataLancamento()
+                        .isAfter(dataBusca))
+                .forEach(e -> System.out.println(String.format("Temporada %02d | Episódio %02d - %-25s | Avaliação: %.1f | Lançamento: %s",
+                        e.getNumerotemporada(),
+                        e.getNumeroEpisodeo(),
+                        "\"" + e.getTitle() + "\"",
+                        e.getAvaliacao(),
+                        e.getDataLancamento())));
 
         leitura.close();
 
