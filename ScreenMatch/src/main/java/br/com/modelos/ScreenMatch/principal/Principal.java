@@ -53,7 +53,7 @@ public class Principal {
 		}
 
 
-
+// APRESENTANDO TODOS OS EPISODEOS DA TEMPORADA
         ListaTemporadas.forEach(t -> {
 
             System.out.println("TEMPORADA: " + t.NumeroTemperoda());
@@ -63,21 +63,30 @@ public class Principal {
 
         });
 
-//        ListaTemporadas.forEach(t -> {
-//            System.out.println("TOP 5 EPISÓDEOS TA TEMPORADA: " + t.NumeroTemperoda());
-//
-//            t.episodeos().stream().filter((DataEpisodeo a ) -> !a.avaliacao().equalsIgnoreCase("n/a")).
-//                    sorted(Comparator.comparing((DataEpisodeo e) -> Double.parseDouble(e.avaliacao())).reversed())
-//                    .limit(5).forEach(System.out::println);
-//
-//        });
+        // APRESENTANDO O TOP 5 DE CADA UMA DAS TEMPORADAS
+        ListaTemporadas.forEach(t -> {
+            System.out.println("TOP 5 EPISÓDEOS TA TEMPORADA: " + t.NumeroTemperoda());
+
+            t.episodeos().stream().filter((DataEpisodeo a ) -> !a.avaliacao().equalsIgnoreCase("n/a")).
+                    sorted(Comparator.comparing((DataEpisodeo e) -> Double.parseDouble(e.avaliacao())).reversed())
+                    .limit(5).forEach(System.out::println);
+
+        });
 
         System.out.println(" ");
-//        List<DataEpisodeo> dadosEpisodeos = ListaTemporadas.stream().flatMap(t -> t.episodeos().stream()).collect(Collectors.toList());
-//
-//        dadosEpisodeos.stream().filter(e -> !e.avaliacao().equalsIgnoreCase("n/a")).sorted(Comparator.comparing
-//                        ((DataEpisodeo e) -> Double.parseDouble(e.avaliacao()))
-//                .reversed()).limit(5).forEach(System.out::println);
+        // APRESENTANDO O TOP 5 DE TODOS OS EPS
+        List<DataEpisodeo> dadosEpisodeos = ListaTemporadas.stream()
+                .flatMap(t -> t.episodeos().stream())
+                .collect(Collectors.toList());
+
+        dadosEpisodeos.stream()
+                .filter(e -> !e.avaliacao().equalsIgnoreCase("n/a"))
+                .peek(e -> System.out.println("Verificando de a avaliaçao é nula" + e))
+                .sorted(Comparator.comparing ((DataEpisodeo e) -> Double.parseDouble(e.avaliacao())).reversed())
+                .peek(e -> System.out.println("Fazenddo a ordenação" + e))
+                .limit(5)
+                .peek(e -> System.out.println("Limitando em 5" + e))
+                .forEach(System.out::println);
 
         List<Episodio> episodeo =  ListaTemporadas.stream()
                 .flatMap(t -> t.episodeos()
@@ -100,6 +109,7 @@ public class Principal {
                         "\"" + e.getTitle() + "\"",
                         e.getAvaliacao(),
                         e.getDataLancamento().format(f))));
+
 
         leitura.close();
 
