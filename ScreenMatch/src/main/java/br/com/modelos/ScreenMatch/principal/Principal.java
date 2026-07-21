@@ -132,7 +132,7 @@ public class Principal {
                         e.getDataLancamento().format(f))));
 
 
-        Map<Integer, Double> avaliacaotemporada = Listaepisodeo.stream().filter(e -> e.getAvaliacao() > 0)
+        Map<Integer, Double> avaliacaotemporada = Listaepisodeo.stream().filter(e -> e.getAvaliacao() > 0.0)
                 .collect(Collectors.groupingBy(Episodio::getNumerotemporada, Collectors.averagingDouble(Episodio::getAvaliacao)));
 
         System.out.println(avaliacaotemporada);
