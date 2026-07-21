@@ -11,11 +11,10 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 import java.util.stream.Collectors;
+
+import static java.util.spi.ToolProvider.findFirst;
 
 public class Principal {
     private  static Scanner leitura = new Scanner(System.in);
@@ -35,17 +34,21 @@ public class Principal {
 
         System.out.println("DÍGITE O NOME DA SÉRIE");
 
+        // RECEBE O NOME DA SÉRIE E ENCODA ELA, LOGO APÓS FAZ O ENDEREÇO
         String nomeSerie = URLEncoder.encode(leitura.nextLine(), StandardCharsets.UTF_8);
         String enderecoCompleto = ENDERECO1 + nomeSerie + ENDERECO2 + CHAVE;
 
+        //RECEBE A RESPOSTA DA API
         String json = ConsumoAPI.ObterDados(enderecoCompleto);
+        // CONVERTE O QUE VEM DA API EM UMA SÉRIA
         DataSerie serie = converte.extrairDados(json, DataSerie.class);
-        System.out.println(serie);
+
 
         List<DateTemporada> ListaTemporadas = new ArrayList<>();
 
 		System.out.println(" ");
 
+//PEGA TODAS AS TEMPORADAS DE UMA SÉRIE E COLOCA EM UMA LISTA
 		for(int i = 1; i <= serie.totalTemperodas(); i++){
 			String json2 = ConsumoAPI.ObterDados(ENDERECO1 + nomeSerie + "&season=" + i + ENDERECO2 + CHAVE);
 			DateTemporada temporada = converte.extrairDados(json2, DateTemporada.class);
@@ -54,52 +57,70 @@ public class Principal {
 
 
 // APRESENTANDO TODOS OS EPISODEOS DA TEMPORADA
-        ListaTemporadas.forEach(t -> {
-
-            System.out.println("TEMPORADA: " + t.NumeroTemperoda());
-
-            t.episodeos().forEach
-                (e -> System.out.println("NÚMERO DO EPISÓDEO: " + e.NumeroEpisodeo() + " NOME: "+  e.title()) );
-
-        });
+//        ListaTemporadas.forEach(t -> {
+//
+//            System.out.println("TEMPORADA: " + t.NumeroTemperoda());
+//
+//            t.episodeos().forEach
+//                (e -> System.out.println("NÚMERO DO EPISÓDEO: " + e.NumeroEpisodeo() + " NOME: "+  e.title()) );
+//
+//        });
 
         // APRESENTANDO O TOP 5 DE CADA UMA DAS TEMPORADAS
-        ListaTemporadas.forEach(t -> {
-            System.out.println("TOP 5 EPISÓDEOS TA TEMPORADA: " + t.NumeroTemperoda());
+//        ListaTemporadas.forEach(t -> {
+//            System.out.println("TOP 5 EPISÓDEOS DA TEMPORADA: " + t.NumeroTemperoda());
+//
+//            t.episodeos().stream().filter((DataEpisodeo a ) -> !a.avaliacao().equalsIgnoreCase("n/a")).
+//                    sorted(Comparator.comparing((DataEpisodeo e) -> Double.parseDouble(e.avaliacao())).reversed())
+//                    .limit(5).forEach(System.out::println);
+//
+//        });
+//
+//        System.out.println(" ");
 
-            t.episodeos().stream().filter((DataEpisodeo a ) -> !a.avaliacao().equalsIgnoreCase("n/a")).
-                    sorted(Comparator.comparing((DataEpisodeo e) -> Double.parseDouble(e.avaliacao())).reversed())
-                    .limit(5).forEach(System.out::println);
+//        PEGANDO TODOS AS LISTAS QUE ESTÃO DENTRO DE TEMPORADAS E COLOCANDO EM LISTA SÓ
+//        List<DataEpisodeo> dadosEpisodeos = ListaTemporadas.stream()
+//                .flatMap(t -> t.episodeos().stream())
+//                .collect(Collectors.toList());
 
-        });
+         //APRESENTANDO O TOP 5 DE TODOS OS EPS
+//        dadosEpisodeos.stream()
+//                .filter(e -> !e.avaliacao().equalsIgnoreCase("n/a"))
+//                .peek(e -> System.out.println("Verificando de a avaliaçao é nula " + e))
+//                .sorted(Comparator.comparing((DataEpisodeo e) -> Double.parseDouble(e.avaliacao())).reversed())
+//                .peek(e -> System.out.println("Fazendo a ordenação" + e))
+//                .limit(5)
+//                .peek(e -> System.out.println("Limitando em 5" + e))
+//                .forEach(System.out::println);
 
-        System.out.println(" ");
-        // APRESENTANDO O TOP 5 DE TODOS OS EPS
-        List<DataEpisodeo> dadosEpisodeos = ListaTemporadas.stream()
-                .flatMap(t -> t.episodeos().stream())
-                .collect(Collectors.toList());
-
-        dadosEpisodeos.stream()
-                .filter(e -> !e.avaliacao().equalsIgnoreCase("n/a"))
-                .peek(e -> System.out.println("Verificando de a avaliaçao é nula" + e))
-                .sorted(Comparator.comparing ((DataEpisodeo e) -> Double.parseDouble(e.avaliacao())).reversed())
-                .peek(e -> System.out.println("Fazenddo a ordenação" + e))
-                .limit(5)
-                .peek(e -> System.out.println("Limitando em 5" + e))
-                .forEach(System.out::println);
-
-        List<Episodio> episodeo =  ListaTemporadas.stream()
+        // PEGANDO A LISTA DENTRO DE TEMPORADA E COLOCANDO NA NOSSA LISTA DE EPISODEO
+        List<Episodio> Listaepisodeo =  ListaTemporadas.stream()
                 .flatMap(t -> t.episodeos()
                         .stream().map(d -> new Episodio(t.NumeroTemperoda(), d ))).collect(Collectors.toList());
+        Listaepisodeo.forEach(System.out::println);
 
-       // episodeo.forEach(System.out::println);
+        // BUSCANDO UM EPISODEO POR UMA PALAVRA
+        System.out.println("DÍGITE UMA PALAVRA DE UM EPISÓDEO PARA BUSCARMOS PARA VOCÊ");
+        String trechotitulo = leitura.nextLine();
+
+        Optional<Episodio> episodeodesejado = Listaepisodeo.stream().filter(e -> e.getTitle().toUpperCase().contains(trechotitulo.toUpperCase()))
+                .findFirst();
+
+
+
+        episodeodesejado.ifPresentOrElse(
+                e -> System.out.println("EPISODEO ENCONTRADO! Temporada: " + e.getNumerotemporada()),
+                () -> System.out.println("Episódio não encontrado com o título informado!")
+        );
+
+        // VERIFICA QUAIS EPISÓDEOS ESTÃO DEPOIS DO ANO INFORMADO
         System.out.println("\n");
         System.out.println("A partir de que ano você deseja ver os episodeos? ");
         var ano = leitura.nextInt();
         leitura.nextLine();
         LocalDate dataBusca = LocalDate.of(ano, 1, 1);
 
-        episodeo.stream()
+        Listaepisodeo.stream()
                 .filter(a -> a.getDataLancamento() != null && a.getDataLancamento()
                         .isAfter(dataBusca))
                 .forEach(e -> System.out.println(String.format("Temporada %02d | Episódio %02d - %-25s " +
@@ -109,6 +130,12 @@ public class Principal {
                         "\"" + e.getTitle() + "\"",
                         e.getAvaliacao(),
                         e.getDataLancamento().format(f))));
+
+
+        Map<Integer, Double> avaliacaotemporada = Listaepisodeo.stream().filter(e -> e.getAvaliacao() > 0)
+                .collect(Collectors.groupingBy(Episodio::getNumerotemporada, Collectors.averagingDouble(Episodio::getAvaliacao)));
+
+        System.out.println(avaliacaotemporada);
 
 
         leitura.close();

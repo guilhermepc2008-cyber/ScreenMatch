@@ -81,6 +81,6 @@ public class Episodio {
                 NumeroEpisodeo,
                 "\"" + title + "\"",
                 avaliacao,
-                DataLancamento.format(f));
+                DataLancamento);
     }
 }
