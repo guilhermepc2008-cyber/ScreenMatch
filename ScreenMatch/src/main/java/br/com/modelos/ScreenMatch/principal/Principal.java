@@ -153,9 +153,16 @@ public class Principal {
         avaliacaotemporada.forEach((temporada, mediatemp) ->
                 System.out.println("TEMPORADA " + temporada + " MEDIA: " + mediatemp));
 
+        Optional<Episodio> episodeocommenoravaliacao = Listaepisodeo.stream()
+                .filter(e -> e.getAvaliacao() > 0.0)
+                .min(Comparator.comparing(Episodio::getAvaliacao));
 
+        Optional<Episodio> episodeocommaioravaliacao  = Listaepisodeo.stream()
+                .filter(e -> e.getAvaliacao() > 0.0)
+                .max(Comparator.comparing(Episodio::getAvaliacao));
 
-
+        System.out.println("EPISÓDEO COM MENOR AVALIAÇÃO: " + episodeocommenoravaliacao.get());
+        System.out.println("EPISÓDEO COM MAIOR AVALIAÇÃO: " + episodeocommaioravaliacao.get());
         leitura.close();
 
     }
