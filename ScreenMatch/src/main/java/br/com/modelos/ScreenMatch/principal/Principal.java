@@ -131,9 +131,12 @@ public class Principal {
                         e.getAvaliacao(),
                         e.getDataLancamento().format(f))));
 
-
+        // MEDIA POR TEMPORADA
         Map<Integer, Double> avaliacaotemporada = Listaepisodeo.stream().filter(e -> e.getAvaliacao() > 0.0)
                 .collect(Collectors.groupingBy(Episodio::getNumerotemporada, Collectors.averagingDouble(Episodio::getAvaliacao)));
+    // MEDIA DE TODOS OS EPISDEOS
+        Double MediaTotal = Listaepisodeo.stream().filter(e -> e.getAvaliacao() > 0.0).collect(Collectors.averagingDouble(Episodio::getAvaliacao));
+        System.out.println("MEDIA DA SÉRIE: " + MediaTotal);
 
         System.out.println(avaliacaotemporada);
 
