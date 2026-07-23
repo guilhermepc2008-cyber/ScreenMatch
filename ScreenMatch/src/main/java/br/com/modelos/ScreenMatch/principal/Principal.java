@@ -137,14 +137,18 @@ public class Principal {
                 .collect
                         (Collectors.groupingBy(Episodio::getNumerotemporada, Collectors.averagingDouble(Episodio::getAvaliacao)));
 
-    // MEDIA DE TODOS OS EPISDEOS
-        Double MediaTotal = Listaepisodeo.stream()
-                .filter(e -> e.getAvaliacao() > 0.0)
-                .collect(Collectors.averagingDouble(Episodio::getAvaliacao));
-        System.out.println("MEDIA DA SÉRIE: " + MediaTotal);
+        // COLETANDO ESTATISTICAS COMO: SOMA, MAX AVALIAÇÃO, MIN AVALIAÇÃO, MÉDIA TOTAL, QUANTIDADE DE AVALIAÇÕES E ENTRE OUTROS
+        DoubleSummaryStatistics estatisticasdaserie = Listaepisodeo.stream()
+                .filter(e -> e.getAvaliacao() > 0.0).
+                collect(Collectors.summarizingDouble(Episodio::getAvaliacao));
 
+        System.out.println("MÉDIA: "+estatisticasdaserie.getAverage());
+
+        // MODELANDO A APRESENTAÇÃO DAS MÉDIAS POR TEMPORADA
         avaliacaotemporada.forEach((temporada, mediatemp) ->
                 System.out.println("TEMPORADA " + temporada + " MEDIA: " + mediatemp));
+
+
 
 
         leitura.close();
