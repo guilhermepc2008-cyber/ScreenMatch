@@ -142,7 +142,12 @@ public class Principal {
                 .filter(e -> e.getAvaliacao() > 0.0).
                 collect(Collectors.summarizingDouble(Episodio::getAvaliacao));
 
-        System.out.println("MÉDIA: "+estatisticasdaserie.getAverage());
+        System.out.println(String.format("""
+                MÉDIA TOTAL: %.2f
+                QUANTIDADE AVALIAÇÕES: %d
+                MAIOR AVALIAÇÃO: %.2f
+                MENOR AVALIAÇÃO: %.2f
+                """, estatisticasdaserie.getAverage(), estatisticasdaserie.getCount(), estatisticasdaserie.getMax(), estatisticasdaserie.getMin()));
 
         // MODELANDO A APRESENTAÇÃO DAS MÉDIAS POR TEMPORADA
         avaliacaotemporada.forEach((temporada, mediatemp) ->
