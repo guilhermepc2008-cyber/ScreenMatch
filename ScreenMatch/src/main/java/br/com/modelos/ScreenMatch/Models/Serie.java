@@ -6,7 +6,7 @@ public class Serie {
     private String titulo;
     private Integer totalTemporadas;
     private Double avaliacao;
-    private String genero;
+    private Categoria genero;
     private String atores;
     private String poster;
     private String sinopse;
@@ -27,7 +27,7 @@ public class Serie {
             this.avaliacao = 0.0;
         }
 
-        this.genero = dadosSerie.genero();
+        this.genero = Categoria.fromSring(dadosSerie.genero().split(",")[0].trim());
         this.atores = dadosSerie.atores();
         this.poster = dadosSerie.poster();
         this.sinopse = dadosSerie.sinospe();
@@ -59,12 +59,12 @@ public class Serie {
         this.avaliacao = avaliacao;
     }
 
-    public String getGenero() {
+    public Categoria getGenero() {
         return genero;
     }
 
     public void setGenero(String genero) {
-        this.genero = genero;
+        this.genero = Categoria.fromSring(genero.split(",")[0].trim());;
     }
 
     public String getAtores() {
