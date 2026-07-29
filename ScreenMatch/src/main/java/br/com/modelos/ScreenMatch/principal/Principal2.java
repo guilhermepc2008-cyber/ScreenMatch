@@ -22,42 +22,54 @@ public class Principal2 {
 
     private static ConverteDadosSerie converte = new ConverteDadosSerie();
 
+    private static List<DataSerie> dadosserie = new ArrayList<>();
+
 
     public static void Exibemenu() throws Exception {
-        System.out.println("""
-                BEM VINDO AO SCREENMACTH
-                
-                MENU:
-                
-                1 - BUSCAR SÉRIE
-                2- BUSCAR EPISÓDEO
-                3 - SAIR
-                
-                """);
+        var opcao = -1;
+        while (opcao != 0) {
+            System.out.println("""
+                    BEM VINDO AO SCREENMACTH
+                    
+                    MENU:
+                    
+                    1 - BUSCAR SÉRIE
+                    2 - BUSCAR EPISÓDEO
+                    3 - MOSTRAR SERIES BUSCADAS
+                    0 - SAIR
+                    
+                    """);
 
-        var opcao = leitura.nextInt();
+            opcao = leitura.nextInt();
 
-        switch (opcao) {
+            switch (opcao) {
 
-            case 1:
-                buscarSerieWeb();
-                break;
+                case 1:
+                    buscarSerieWeb();
+                    break;
 
-            case 2:
-                extraiepisodeo();
-                break;
+                case 2:
+                    extraiepisodeo();
+                    break;
 
-            case 3:
-                break;
+                case 0:
+                    System.out.println("ENCERRANDO  APLICAÇÃO");
+                    break;
 
-            default:
-                System.out.println("O QUE VOCÊ DIGITOU NÃO CORRESPONDE AO MENU");
+                case 3:
+                    listarseriesbuscadas();
+                    break;
 
+                default:
+                    System.out.println("O QUE VOCÊ DIGITOU NÃO CORRESPONDE AO MENU");
+
+            }
         }
     }
 
     private static void buscarSerieWeb() throws Exception {
         DataSerie serie = extraiinformacao();
+        dadosserie.add(serie);
         System.out.println(serie);
     }
     private static DataSerie extraiinformacao() throws Exception{
@@ -84,6 +96,15 @@ public class Principal2 {
 
         Listatemporadas.forEach(System.out::println);
 
+    }
+
+    private static void  listarseriesbuscadas() {
+        dadosserie.forEach(e -> System.out.println(String.format("""
+            Título: %s
+            Total de Temporadas: %d
+            Avaliação: %s
+            -----------------------------------""",
+                e.titulo(), e.totalTemperodas(), e.avaliacao())));
     }
 
 
