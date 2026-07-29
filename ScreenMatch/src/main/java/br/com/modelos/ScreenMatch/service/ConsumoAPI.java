@@ -19,6 +19,7 @@ public class ConsumoAPI {
             System.out.println("ERRO NA CONEXÃO COM O SERVIDOR");
         }
         String json = response.body();
+        System.out.println(json);
         return json;
     }
 }

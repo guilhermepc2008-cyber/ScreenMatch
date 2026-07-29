@@ -98,13 +98,27 @@ public class Principal2 {
 
     }
 
-    private static void  listarseriesbuscadas() {
-        dadosserie.forEach(e -> System.out.println(String.format("""
+
+    private static void listarseriesbuscadas() {
+        dadosserie.forEach(e -> System.out.println("""
+            -----------------------------------
             Título: %s
-            Total de Temporadas: %d
+            Gênero: %s
             Avaliação: %s
-            -----------------------------------""",
-                e.titulo(), e.totalTemperodas(), e.avaliacao())));
+            Total de Temporadas: %d
+            Atores: %s
+            Poster: %s
+            Sinopse: %s
+            -----------------------------------
+            """.formatted(
+                e.titulo(),
+                e.genero(),
+                e.avaliacao(),
+                e.totalTemperodas(),
+                e.atores(),
+                e.poster(),
+                e.sinospe()
+        )));
     }
 
 
