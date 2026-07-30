@@ -1,7 +1,7 @@
 package br.com.modelos.ScreenMatch.Models;
 
 public enum Categoria {
-    ACAO("Action"),
+    AÇÃO("Action"),
     ROMANCE("Romance"),
     COMEDIA("Comedy"),
     DRAMA("Drama"),
