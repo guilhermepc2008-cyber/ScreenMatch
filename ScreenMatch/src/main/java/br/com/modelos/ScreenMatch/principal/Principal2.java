@@ -74,7 +74,27 @@ public class Principal2 {
         }
         else {
             dadosserie.add(serie);
-            System.out.println(serie);
+            System.out.println("""
+        
+        =========================================
+        🎬 SÉRIE ENCONTRADA: %s
+        =========================================
+        ⭐ Avaliação: %s
+        📺 Temporadas: %d
+        🎭 Gênero(s): %s
+        👥 Elenco: %s
+        📝 Sinopse: %s
+        🖼️ Pôster: %s
+        =========================================
+        """.formatted(
+                    serie.titulo(),
+                    serie.avaliacao(),
+                    serie.totalTemperodas(),
+                    serie.genero(),
+                    serie.atores(),
+                    serie.sinospe(),
+                    serie.poster()
+            ));
         }
     }
     private static DataSerie extraiinformacao() throws Exception{
