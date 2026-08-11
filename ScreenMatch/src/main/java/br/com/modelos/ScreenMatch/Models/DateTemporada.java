@@ -8,6 +8,6 @@ import java.util.List;
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record DateTemporada(
     @JsonAlias("Season") Integer NumeroTemperoda,
-       @JsonAlias("Episodes") List<DataEpisodeo> episodeos)
+    @JsonAlias("Episodes") List<DataEpisodeo> episodeos)
 {
 }

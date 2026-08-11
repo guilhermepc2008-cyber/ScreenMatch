@@ -69,8 +69,13 @@ public class Principal2 {
 
     private static void buscarSerieWeb() throws Exception {
         DataSerie serie = extraiinformacao();
-        dadosserie.add(serie);
-        System.out.println(serie);
+        if(serie.titulo() == null){
+            System.out.println("SERIE NÃO ENCONTRADA");
+        }
+        else {
+            dadosserie.add(serie);
+            System.out.println(serie);
+        }
     }
     private static DataSerie extraiinformacao() throws Exception{
         System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULRTAR");
@@ -94,8 +99,13 @@ public class Principal2 {
             Listatemporadas.add(temporada);
         }
 
-        Listatemporadas.forEach(System.out::println);
+        Listatemporadas.forEach( t  -> {  System.out.println("=== TEMPORADA " + t.NumeroTemperoda() + "===");
+        t.episodeos().forEach(e -> System.out.println(String.format("""
+                NOME: %s
+                NÚMERO EP: %d
+                """, e.title(), e.NumeroEpisodeo())));
 
+        });
     }
 
 
