@@ -9,18 +9,18 @@ public enum Categoria {
 
     private String categoriaOmdb;
 
-    Categoria(String categoriaOmdb){
+    Categoria(String categoriaOmdb) {
         this.categoriaOmdb = categoriaOmdb;
     }
 
-    public static Categoria fromSring(String text){
-        for (Categoria categoria : Categoria.values()){
-            if(categoria.categoriaOmdb.equalsIgnoreCase(text)){
+    public static Categoria fromSring(String text) {
+        for (Categoria categoria : Categoria.values()) {
+            if (categoria.categoriaOmdb.equalsIgnoreCase(text)) {
                 return categoria;
             }
         }
 
-        throw  new IllegalArgumentException("NENHUMA CATEGORIA ENCONTRADA");
+        throw new IllegalArgumentException("NENHUMA CATEGORIA ENCONTRADA");
     }
 
 

@@ -26,7 +26,7 @@ public class Episodio {
 
         try {
             this.DataLancamento = LocalDate.parse(d.DataLancamento());
-        } catch (DateTimeException e){
+        } catch (DateTimeException e) {
             this.DataLancamento = null;
         }
 

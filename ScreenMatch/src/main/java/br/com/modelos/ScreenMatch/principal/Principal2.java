@@ -2,14 +2,17 @@ package br.com.modelos.ScreenMatch.principal;
 
 import br.com.modelos.ScreenMatch.Models.DataSerie;
 import br.com.modelos.ScreenMatch.Models.DateTemporada;
+import br.com.modelos.ScreenMatch.Models.Serie;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDadosSerie;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Scanner;
+import java.util.stream.Collectors;
 
 public class Principal2 {
     private static Scanner leitura = new Scanner(System.in);
@@ -27,10 +30,9 @@ public class Principal2 {
 
     public static void Exibemenu() throws Exception {
         var opcao = -1;
+        System.out.println("SEJA BEM VINDO AO SCREENMATCH");
         while (opcao != 0) {
             System.out.println("""
-                    BEM VINDO AO SCREENMACTH
-                    
                     MENU:
                     
                     1 - BUSCAR SÉRIE
@@ -69,24 +71,23 @@ public class Principal2 {
 
     private static void buscarSerieWeb() throws Exception {
         DataSerie serie = extraiinformacao();
-        if(serie.titulo() == null){
+        if (serie.titulo() == null) {
             System.out.println("SERIE NÃO ENCONTRADA");
-        }
-        else {
+        } else {
             dadosserie.add(serie);
             System.out.println("""
-        
-        =========================================
-        🎬 SÉRIE ENCONTRADA: %s
-        =========================================
-        ⭐ Avaliação: %s
-        📺 Temporadas: %d
-        🎭 Gênero(s): %s
-        👥 Elenco: %s
-        📝 Sinopse: %s
-        🖼️ Pôster: %s
-        =========================================
-        """.formatted(
+                    
+                    =========================================
+                    🎬 SÉRIE ENCONTRADA: %s
+                    =========================================
+                    ⭐ Avaliação: %s
+                    📺 Temporadas: %d
+                    🎭 Gênero(s): %s
+                    👥 Elenco: %s
+                    📝 Sinopse: %s
+                    🖼️ Pôster: %s
+                    =========================================
+                    """.formatted(
                     serie.titulo(),
                     serie.avaliacao(),
                     serie.totalTemperodas(),
@@ -97,7 +98,8 @@ public class Principal2 {
             ));
         }
     }
-    private static DataSerie extraiinformacao() throws Exception{
+
+    private static DataSerie extraiinformacao() throws Exception {
         System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULRTAR");
         leitura.nextLine();
         var nomeserie = URLEncoder.encode(leitura.nextLine(), StandardCharsets.UTF_8);
@@ -109,46 +111,31 @@ public class Principal2 {
 
     }
 
-    private static void extraiepisodeo() throws Exception{
+    private static void extraiepisodeo() throws Exception {
         DataSerie serie = extraiinformacao();
         List<DateTemporada> Listatemporadas = new ArrayList<>();
 
-        for(int i = 1; i <= serie.totalTemperodas(); i++){
-            String json2 = ConsumoAPI.ObterDados(ENDERECO1 + serie.titulo().replace(" ","+") + "&season=" + i + ENDERECO2 + CHAVE);
+        for (int i = 1; i <= serie.totalTemperodas(); i++) {
+            String json2 = ConsumoAPI.ObterDados(ENDERECO1 + serie.titulo().replace(" ", "+") + "&season=" + i + ENDERECO2 + CHAVE);
             DateTemporada temporada = converte.extrairDados(json2, DateTemporada.class);
             Listatemporadas.add(temporada);
         }
 
-        Listatemporadas.forEach( t  -> {  System.out.println("=== TEMPORADA " + t.NumeroTemperoda() + "===");
-        t.episodeos().forEach(e -> System.out.println(String.format("""
-                NOME: %s
-                NÚMERO EP: %d
-                """, e.title(), e.NumeroEpisodeo())));
+        Listatemporadas.forEach(t -> {
+            System.out.println("=== TEMPORADA " + t.NumeroTemperoda() + "===");
+            t.episodeos().forEach(e -> System.out.println(String.format("""
+                    NOME: %s
+                    NÚMERO EP: %d
+                    """, e.title(), e.NumeroEpisodeo())));
 
         });
     }
 
 
     private static void listarseriesbuscadas() {
-        dadosserie.forEach(e -> System.out.println("""
-            -----------------------------------
-            Título: %s
-            Gênero: %s
-            Avaliação: %s
-            Total de Temporadas: %d
-            Atores: %s
-            Poster: %s
-            Sinopse: %s
-            -----------------------------------
-            """.formatted(
-                e.titulo(),
-                e.genero(),
-                e.avaliacao(),
-                e.totalTemperodas(),
-                e.atores(),
-                e.poster(),
-                e.sinospe()
-        )));
+        List<Serie> listaserie = new ArrayList<>();
+        listaserie = dadosserie.stream().map(d -> new Serie(d)).collect(Collectors.toList());
+        listaserie.stream().sorted(Comparator.comparing(Serie::getGenero)).forEach(System.out::println);
     }
 
 

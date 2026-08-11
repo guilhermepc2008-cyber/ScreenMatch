@@ -9,18 +9,17 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 @SpringBootApplication
 public class ScreenMatchApplication implements CommandLineRunner {
 
-	public static void main(String[] args) {
-		SpringApplication.run(ScreenMatchApplication.class, args);
+    public static void main(String[] args) {
+        SpringApplication.run(ScreenMatchApplication.class, args);
 
-	}
+    }
 
-	@Override
-	public void run(String... args) throws Exception {
-		System.out.println("--- SEJA BEM-VINDO AO SISTEMA DE BUSCA SÉRIE ---");
+    @Override
+    public void run(String... args) throws Exception {
+        System.out.println("--- SEJA BEM-VINDO AO SISTEMA DE BUSCA SÉRIE ---");
 //		Principal.exibirMenu();
-		Principal2.Exibemenu();
+        Principal2.Exibemenu();
 
 
-
-	}
+    }
 }

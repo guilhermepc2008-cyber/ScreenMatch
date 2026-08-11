@@ -6,12 +6,11 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record DataSerie(
-         @JsonAlias("Title") String titulo
-        ,@JsonAlias("totalSeasons") Integer totalTemperodas
-        ,@JsonAlias("imdbRating") String avaliacao
-        ,@JsonAlias("Genre")  String genero
-        ,@JsonAlias("Actors") String atores
-        ,@JsonAlias("Poster") String poster
-        ,@JsonAlias("Plot") String  sinospe)
-         {
+        @JsonAlias("Title") String titulo
+        , @JsonAlias("totalSeasons") Integer totalTemperodas
+        , @JsonAlias("imdbRating") String avaliacao
+        , @JsonAlias("Genre") String genero
+        , @JsonAlias("Actors") String atores
+        , @JsonAlias("Poster") String poster
+        , @JsonAlias("Plot") String sinospe) {
 }

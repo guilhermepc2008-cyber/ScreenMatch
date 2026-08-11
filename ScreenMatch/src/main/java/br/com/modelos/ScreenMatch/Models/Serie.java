@@ -58,7 +58,8 @@ public class Serie {
     }
 
     public void setGenero(String genero) {
-        this.genero = Categoria.fromSring(genero.split(",")[0].trim());;
+        this.genero = Categoria.fromSring(genero.split(",")[0].trim());
+        ;
     }
 
     public String getAtores() {
