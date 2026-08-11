@@ -1,6 +1,7 @@
 package br.com.modelos.ScreenMatch.Models;
 
 
+import java.util.OptionalDouble;
 
 public class Serie {
     private String titulo;
@@ -19,14 +20,7 @@ public class Serie {
     public Serie(DataSerie dadosSerie) {
         this.titulo = dadosSerie.titulo();
         this.totalTemporadas = dadosSerie.totalTemperodas();
-
-
-        try {
-            this.avaliacao = Double.valueOf(dadosSerie.avaliacao());
-        } catch (NumberFormatException e) {
-            this.avaliacao = 0.0;
-        }
-
+        this.avaliacao = OptionalDouble.of(Double.valueOf(dadosSerie.avaliacao())).orElse(0.0);
         this.genero = Categoria.fromSring(dadosSerie.genero().split(",")[0].trim());
         this.atores = dadosSerie.atores();
         this.poster = dadosSerie.poster();
