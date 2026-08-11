@@ -10,10 +10,10 @@ public class ConverteDadosSerie implements IConverteDados {
     public <T> T extrairDados(String json, Class<T> classe) {
         try {
             return mapper.readValue(json, classe);
-        } catch (JacksonException e){
-            throw  new RuntimeException("ERRO ao tentar converter o json" + e.getMessage());
+        } catch (JacksonException e) {
+            throw new RuntimeException("ERRO ao tentar converter o json" + e.getMessage());
         }
 
     }
-    
+
 }

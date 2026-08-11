@@ -8,5 +8,5 @@ public record DataEpisodeo(
         @JsonAlias("Title") String title,
         @JsonAlias("Episode") Integer NumeroEpisodeo,
         @JsonAlias("imdbRating") String avaliacao,
-        @JsonAlias("Released") String  DataLancamento ) {
+        @JsonAlias("Released") String DataLancamento) {
 }
