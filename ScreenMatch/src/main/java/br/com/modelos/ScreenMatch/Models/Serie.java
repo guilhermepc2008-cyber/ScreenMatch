@@ -1,6 +1,8 @@
 package br.com.modelos.ScreenMatch.Models;
 
 
+import br.com.modelos.ScreenMatch.service.ConsultaChatGPT;
+
 import java.util.OptionalDouble;
 
 public class Serie {
@@ -24,7 +26,7 @@ public class Serie {
         this.genero = Categoria.fromSring(dadosSerie.genero().split(",")[0].trim());
         this.atores = dadosSerie.atores();
         this.poster = dadosSerie.poster();
-        this.sinopse = dadosSerie.sinospe();
+        this.sinopse = ConsultaChatGPT.obterTraducap(dadosSerie.sinospe());
     }
 
     // --- GETTERS E SETTERS ---
