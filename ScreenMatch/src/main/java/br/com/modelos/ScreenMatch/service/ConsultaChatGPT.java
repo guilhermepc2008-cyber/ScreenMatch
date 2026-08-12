@@ -7,18 +7,17 @@ import com.openai.models.responses.ResponseCreateParams;
 
 public class ConsultaChatGPT {
 
-    public static String obterTraducap(String txt) {
-        // Pega a chave da sua variável APICHAT
+    public static String obterTraducaoChatgpt(String txt) {
         OpenAIClient client = OpenAIOkHttpClient.fromEnv();
 
         ResponseCreateParams params = ResponseCreateParams.builder()
                 .input("Traduza para o português esse texto: " + txt)
-                .model("gpt-4o-mini") // Use gpt-4o-mini (o gpt-5.6 é apenas um exemplo visual da doc)
+                .model("gpt-4o-mini")
                 .build();
 
         Response response = client.responses().create(params);
 
-        // Retorna o texto traduzido como String em vez de imprimir no console
+
         return response.output().stream()
                 .flatMap(item -> item.message().stream())
                 .flatMap(message -> message.content().stream())

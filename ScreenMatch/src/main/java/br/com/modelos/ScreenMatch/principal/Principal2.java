@@ -4,7 +4,7 @@ import br.com.modelos.ScreenMatch.Models.DataSerie;
 import br.com.modelos.ScreenMatch.Models.DateTemporada;
 import br.com.modelos.ScreenMatch.Models.Serie;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
-import br.com.modelos.ScreenMatch.service.ConverteDadosSerie;
+import br.com.modelos.ScreenMatch.service.ConverteDados;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -23,7 +23,7 @@ public class Principal2 {
 
     private static final String ENDERECO2 = "&apikey=";
 
-    private static ConverteDadosSerie converte = new ConverteDadosSerie();
+    private static ConverteDados converte = new ConverteDados();
 
     private static List<DataSerie> dadosserie = new ArrayList<>();
 
@@ -132,9 +132,15 @@ public class Principal2 {
     }
 
 
-    private static void listarseriesbuscadas() {
+    private static void listarseriesbuscadas() throws Exception{
         List<Serie> listaserie = new ArrayList<>();
-        listaserie = dadosserie.stream().map(d -> new Serie(d)).collect(Collectors.toList());
+        listaserie = dadosserie.stream().map(d -> {
+            try {
+                return new Serie(d);
+            } catch (Exception e) {
+                throw new RuntimeException(e);
+            }
+        }).collect(Collectors.toList());
         listaserie.stream().sorted(Comparator.comparing(Serie::getGenero)).forEach(System.out::println);
     }
 

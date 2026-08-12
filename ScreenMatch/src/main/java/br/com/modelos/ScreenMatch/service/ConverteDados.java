@@ -3,7 +3,7 @@ package br.com.modelos.ScreenMatch.service;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.ObjectMapper;
 
-public class ConverteDadosSerie implements IConverteDados {
+public class ConverteDados implements IConverteDados {
     private ObjectMapper mapper = new ObjectMapper();
 
     @Override

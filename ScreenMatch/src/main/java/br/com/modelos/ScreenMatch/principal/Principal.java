@@ -1,11 +1,10 @@
 package br.com.modelos.ScreenMatch.principal;
 
-import br.com.modelos.ScreenMatch.Models.DataEpisodeo;
 import br.com.modelos.ScreenMatch.Models.DataSerie;
 import br.com.modelos.ScreenMatch.Models.DateTemporada;
 import br.com.modelos.ScreenMatch.Models.Episodio;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
-import br.com.modelos.ScreenMatch.service.ConverteDadosSerie;
+import br.com.modelos.ScreenMatch.service.ConverteDados;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -13,8 +12,6 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 import java.util.stream.Collectors;
-
-import static java.util.spi.ToolProvider.findFirst;
 
 public class Principal {
     private static Scanner leitura = new Scanner(System.in);
@@ -25,7 +22,7 @@ public class Principal {
 
     private static final String ENDERECO2 = "&apikey=";
 
-    private static ConverteDadosSerie converte = new ConverteDadosSerie();
+    private static ConverteDados converte = new ConverteDados();
 
     private static DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 

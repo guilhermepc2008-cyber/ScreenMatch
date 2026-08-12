@@ -2,6 +2,7 @@ package br.com.modelos.ScreenMatch.Models;
 
 
 import br.com.modelos.ScreenMatch.service.ConsultaChatGPT;
+import br.com.modelos.ScreenMatch.service.ConsultaMyMemory;
 
 import java.util.OptionalDouble;
 
@@ -19,14 +20,14 @@ public class Serie {
     }
 
 
-    public Serie(DataSerie dadosSerie) {
+    public Serie(DataSerie dadosSerie) throws Exception{
         this.titulo = dadosSerie.titulo();
         this.totalTemporadas = dadosSerie.totalTemperodas();
         this.avaliacao = OptionalDouble.of(Double.valueOf(dadosSerie.avaliacao())).orElse(0.0);
         this.genero = Categoria.fromSring(dadosSerie.genero().split(",")[0].trim());
         this.atores = dadosSerie.atores();
         this.poster = dadosSerie.poster();
-        this.sinopse = ConsultaChatGPT.obterTraducap(dadosSerie.sinospe());
+        this.sinopse = ConsultaMyMemory.obtertraducaoMymemory(dadosSerie.sinospe());
     }
 
     // --- GETTERS E SETTERS ---
