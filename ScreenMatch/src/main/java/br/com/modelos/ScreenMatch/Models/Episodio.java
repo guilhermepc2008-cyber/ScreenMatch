@@ -16,6 +16,7 @@ public class Episodio {
     private Integer NumeroEpisodeo;
     private double avaliacao;
     private LocalDate DataLancamento;
+    @Transient
     private DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 //    Muitos episodeos para uma serie

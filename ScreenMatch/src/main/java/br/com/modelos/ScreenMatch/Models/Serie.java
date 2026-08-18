@@ -28,7 +28,7 @@ public class Serie {
     private String poster;
     private String sinopse;
     // Uma serie tem muitos episdeos
-    @OneToOne(mappedBy =  "serie")
+    @OneToOne(mappedBy =  "serie", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private  List<Episodio> episodios = new ArrayList<>();
     @Transient
     private  List<DateTemporada> temporadas = new ArrayList<>();
