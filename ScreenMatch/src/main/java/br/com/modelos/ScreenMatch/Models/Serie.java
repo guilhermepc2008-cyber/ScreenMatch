@@ -3,7 +3,10 @@ package br.com.modelos.ScreenMatch.Models;
 
 import br.com.modelos.ScreenMatch.service.ConsultaChatGPT;
 import br.com.modelos.ScreenMatch.service.ConsultaMyMemory;
+import br.com.modelos.ScreenMatch.service.Extraitemporada;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.OptionalDouble;
 
 public class Serie {
@@ -14,6 +17,8 @@ public class Serie {
     private String atores;
     private String poster;
     private String sinopse;
+    private  List<Episodio> episodios = new ArrayList<>();
+    private  List<DateTemporada> temporadas = new ArrayList<>();
 
 
     public Serie() {
@@ -28,6 +33,7 @@ public class Serie {
         this.atores = dadosSerie.atores();
         this.poster = dadosSerie.poster();
         this.sinopse = ConsultaMyMemory.obtertraducaoMymemory(dadosSerie.sinospe());
+        this.temporadas = Extraitemporada.Extraitemporada(dadosSerie);
     }
 
     // --- GETTERS E SETTERS ---

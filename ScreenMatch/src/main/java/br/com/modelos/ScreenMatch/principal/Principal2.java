@@ -5,6 +5,7 @@ import br.com.modelos.ScreenMatch.Models.DateTemporada;
 import br.com.modelos.ScreenMatch.Models.Serie;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDados;
+import br.com.modelos.ScreenMatch.service.Extraitemporada;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -113,13 +114,7 @@ public class Principal2 {
 
     private static void extraiepisodeo() throws Exception {
         DataSerie serie = extraiinformacao();
-        List<DateTemporada> Listatemporadas = new ArrayList<>();
-
-        for (int i = 1; i <= serie.totalTemperodas(); i++) {
-            String json2 = ConsumoAPI.ObterDados(ENDERECO1 + serie.titulo().replace(" ", "+") + "&season=" + i + ENDERECO2 + CHAVE);
-            DateTemporada temporada = converte.extrairDados(json2, DateTemporada.class);
-            Listatemporadas.add(temporada);
-        }
+        List<DateTemporada> Listatemporadas = Extraitemporada.Extraitemporada(serie);
 
         Listatemporadas.forEach(t -> {
             System.out.println("=== TEMPORADA " + t.NumeroTemperoda() + "===");
