@@ -55,6 +55,22 @@ public class Serie {
                         """, e.getTitle(), e.getAvaliacao())));
     }
 
+    public void apresentarTop5decadatemporada(){
+        temporadas.stream().forEach(t -> {
+            System.out.println("TEMPORADA: " + t.NumeroTemperoda());
+
+            t.episodeos()
+                    .stream()
+                    .filter(e-> !e.avaliacao().equalsIgnoreCase("N/A"))
+                    .sorted(Comparator.comparing((DataEpisodeo e) -> Double.parseDouble(e.avaliacao()))
+                            .reversed())
+                    .limit(5).  forEach(e -> System.out.println(String.format("""
+                        NOME DO EPISÓDEO: %s
+                        AVALIAÇÃO: %s
+                        """, e.title(), e.avaliacao())));
+        });
+    }
+
 
 
 
