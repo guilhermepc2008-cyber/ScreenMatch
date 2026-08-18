@@ -6,8 +6,10 @@ import br.com.modelos.ScreenMatch.service.ConsultaMyMemory;
 import br.com.modelos.ScreenMatch.service.Extraitemporada;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.OptionalDouble;
+import java.util.stream.Collectors;
 
 public class Serie {
     private String titulo;
@@ -34,7 +36,28 @@ public class Serie {
         this.poster = dadosSerie.poster();
         this.sinopse = ConsultaMyMemory.obtertraducaoMymemory(dadosSerie.sinospe());
         this.temporadas = Extraitemporada.Extraitemporada(dadosSerie);
+
+        episodios = temporadas.stream()
+                .flatMap(t -> t.episodeos()
+                        .stream()
+                        .map(e -> new Episodio(t.NumeroTemperoda(),e)))
+                .collect(Collectors.toList());
     }
+
+    public void apresentarTop5detodaaserie(){
+        episodios.stream()
+                .filter(e -> e.getAvaliacao() > 0.0)
+                .sorted(Comparator.comparing(Episodio::getAvaliacao).reversed())
+                .limit(5).
+                forEach(e -> System.out.println(String.format("""
+                        NOME DO EPISÓDEO: %s
+                        AVALIAÇÃO: %2.f
+                        """, e.getTitle(), e.getAvaliacao())));
+    }
+
+
+
+
 
     // --- GETTERS E SETTERS ---
 
