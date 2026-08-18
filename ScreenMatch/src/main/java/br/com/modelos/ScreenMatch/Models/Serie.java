@@ -4,6 +4,7 @@ package br.com.modelos.ScreenMatch.Models;
 import br.com.modelos.ScreenMatch.service.ConsultaChatGPT;
 import br.com.modelos.ScreenMatch.service.ConsultaMyMemory;
 import br.com.modelos.ScreenMatch.service.Extraitemporada;
+import jakarta.persistence.*;
 
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -11,10 +12,17 @@ import java.util.List;
 import java.util.OptionalDouble;
 import java.util.stream.Collectors;
 
+@Entity
+@Table(name = "series")
 public class Serie {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @Column(unique = true)
     private String titulo;
     private Integer totalTemporadas;
     private Double avaliacao;
+    @Enumerated(EnumType.STRING)
     private Categoria genero;
     private String atores;
     private String poster;
@@ -25,6 +33,7 @@ public class Serie {
 
     public Serie() {
     }
+
 
 
     public Serie(DataSerie dadosSerie) throws Exception{
@@ -44,7 +53,7 @@ public class Serie {
                 .collect(Collectors.toList());
     }
 
-    public void apresentarTop5detodaaserie(){
+    public void apresentarTop5detodaserie(){
         episodios.stream()
                 .filter(e -> e.getAvaliacao() > 0.0)
                 .sorted(Comparator.comparing(Episodio::getAvaliacao).reversed())
