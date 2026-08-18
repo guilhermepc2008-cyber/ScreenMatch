@@ -19,7 +19,7 @@ public class Episodio {
     private DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
 //    Muitos episodeos para uma serie
-    @ManyToMany
+    @ManyToOne
     @JoinColumn(name ="id_serie")
     private Serie serie;
 

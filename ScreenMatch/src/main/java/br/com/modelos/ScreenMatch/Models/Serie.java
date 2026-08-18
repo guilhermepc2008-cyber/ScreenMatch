@@ -27,7 +27,8 @@ public class Serie {
     private String atores;
     private String poster;
     private String sinopse;
-    @Transient
+    // Uma serie tem muitos episdeos
+    @OneToOne(mappedBy =  "serie")
     private  List<Episodio> episodios = new ArrayList<>();
     @Transient
     private  List<DateTemporada> temporadas = new ArrayList<>();
