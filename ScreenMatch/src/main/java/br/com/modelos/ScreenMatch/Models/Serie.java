@@ -17,7 +17,7 @@ import java.util.stream.Collectors;
 public class Serie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id;
+    private Long id_serie;
     @Column(unique = true)
     private String titulo;
     private Integer totalTemporadas;
@@ -27,7 +27,9 @@ public class Serie {
     private String atores;
     private String poster;
     private String sinopse;
+    @Transient
     private  List<Episodio> episodios = new ArrayList<>();
+    @Transient
     private  List<DateTemporada> temporadas = new ArrayList<>();
 
 

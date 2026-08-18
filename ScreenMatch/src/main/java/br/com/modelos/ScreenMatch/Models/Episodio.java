@@ -1,18 +1,27 @@
 package br.com.modelos.ScreenMatch.Models;
 
 import com.fasterxml.jackson.annotation.JsonAlias;
+import jakarta.persistence.*;
 
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
-
+@Entity
 public class Episodio {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long Id_serie;
     private Integer numerotemporada;
     private String title;
     private Integer NumeroEpisodeo;
     private double avaliacao;
     private LocalDate DataLancamento;
     private DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+
+//    Muitos episodeos para uma serie
+    @ManyToMany
+    @JoinColumn(name ="id_serie")
+    private Serie serie;
 
     public Episodio(Integer integer, DataEpisodeo d) {
         this.numerotemporada = integer;
