@@ -73,8 +73,30 @@ public class Principal2 {
 
     private static void buscarSerieWeb(SerieRepository r) throws Exception {
         DataSerie dataserie = extraiinformacao();
-        if (dataserie.titulo() == null || r.existsByTituloIgnoreCase(dataserie.titulo())) {
+        if (dataserie.titulo() == null) {
             System.out.println("SERIE NÃO ENCONTRADA");
+        } else if (r.existsByTituloIgnoreCase(dataserie.titulo())) {
+            System.out.println("""
+                    
+                    =========================================
+                    🎬 SÉRIE ENCONTRADA: %s
+                    =========================================
+                    ⭐ Avaliação: %s
+                    📺 Temporadas: %d
+                    🎭 Gênero(s): %s
+                    👥 Elenco: %s
+                    📝 Sinopse: %s
+                    🖼️ Pôster: %s
+                    =========================================
+                    """.formatted(
+                    dataserie.titulo(),
+                    dataserie.avaliacao(),
+                    dataserie.totalTemperodas(),
+                    dataserie.genero(),
+                    dataserie.atores(),
+                    dataserie.sinospe(),
+                    dataserie.poster()
+            ));
         } else {
             Serie serie = new Serie(dataserie);
             r.save(serie);
