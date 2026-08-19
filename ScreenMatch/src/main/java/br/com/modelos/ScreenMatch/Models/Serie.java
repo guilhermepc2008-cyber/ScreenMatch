@@ -6,6 +6,7 @@ import br.com.modelos.ScreenMatch.service.ConsultaMyMemory;
 import br.com.modelos.ScreenMatch.service.Extraitemporada;
 import jakarta.persistence.*;
 
+import javax.naming.Name;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -17,7 +18,8 @@ import java.util.stream.Collectors;
 public class Serie {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long id_serie;
+    @Column(name = "id_serie")
+    private Long id;
     @Column(unique = true)
     private String titulo;
     private Integer totalTemporadas;
@@ -28,7 +30,7 @@ public class Serie {
     private String poster;
     private String sinopse;
     // Uma serie tem muitos episdeos
-    @OneToOne(mappedBy =  "serie", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
+    @OneToMany(mappedBy =  "serie", cascade = CascadeType.ALL)
     private  List<Episodio> episodios = new ArrayList<>();
     @Transient
     private  List<DateTemporada> temporadas = new ArrayList<>();
@@ -54,6 +56,8 @@ public class Serie {
                         .stream()
                         .map(e -> new Episodio(t.NumeroTemperoda(),e)))
                 .collect(Collectors.toList());
+
+        episodios.forEach(e -> e.setSerie(this));
     }
 
     public void apresentarTop5detodaserie(){

@@ -1,4 +1,4 @@
-package br.com.modelos.ScreenMatch.service.repositey;
+package br.com.modelos.ScreenMatch.repositey;
 
 import br.com.modelos.ScreenMatch.Models.Episodio;
 import org.springframework.data.jpa.repository.JpaRepository;

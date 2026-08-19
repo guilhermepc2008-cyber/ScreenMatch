@@ -10,7 +10,7 @@ import java.time.format.DateTimeFormatter;
 public class Episodio {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Long Id_serie;
+    private Long id_episodeo;
     private Integer numerotemporada;
     private String title;
     private Integer NumeroEpisodeo;
@@ -43,6 +43,9 @@ public class Episodio {
 
     }
 
+    public void setSerie(Serie serie) {
+        this.serie = serie;
+    }
 
     public Integer getNumerotemporada() {
         return numerotemporada;

@@ -6,6 +6,7 @@ import br.com.modelos.ScreenMatch.Models.Serie;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDados;
 import br.com.modelos.ScreenMatch.service.Extraitemporada;
+import br.com.modelos.ScreenMatch.repositey.SerieRepository;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -29,7 +30,7 @@ public class Principal2 {
     private static List<DataSerie> dadosserie = new ArrayList<>();
 
 
-    public static void Exibemenu() throws Exception {
+    public static void Exibemenu(SerieRepository repositorioSerie) throws Exception {
         var opcao = -1;
         System.out.println("SEJA BEM VINDO AO SCREENMATCH");
         while (opcao != 0) {
@@ -48,7 +49,7 @@ public class Principal2 {
             switch (opcao) {
 
                 case 1:
-                    buscarSerieWeb();
+                    buscarSerieWeb(repositorioSerie);
                     break;
 
                 case 2:
@@ -70,12 +71,15 @@ public class Principal2 {
         }
     }
 
-    private static void buscarSerieWeb() throws Exception {
-        DataSerie serie = extraiinformacao();
-        if (serie.titulo() == null) {
+    private static void buscarSerieWeb(SerieRepository r) throws Exception {
+        DataSerie dataserie = extraiinformacao();
+        if (dataserie.titulo() == null || r.existsByTituloIgnoreCase(dataserie.titulo())) {
             System.out.println("SERIE NÃO ENCONTRADA");
         } else {
-            dadosserie.add(serie);
+            Serie serie = new Serie(dataserie);
+            r.save(serie);
+            dadosserie.add(dataserie);
+
             System.out.println("""
                     
                     =========================================
@@ -89,13 +93,13 @@ public class Principal2 {
                     🖼️ Pôster: %s
                     =========================================
                     """.formatted(
-                    serie.titulo(),
-                    serie.avaliacao(),
-                    serie.totalTemperodas(),
-                    serie.genero(),
-                    serie.atores(),
-                    serie.sinospe(),
-                    serie.poster()
+                    dataserie.titulo(),
+                    dataserie.avaliacao(),
+                    dataserie.totalTemperodas(),
+                    dataserie.genero(),
+                    dataserie.atores(),
+                   dataserie.sinospe(),
+                    dataserie.poster()
             ));
         }
     }
