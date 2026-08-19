@@ -2,7 +2,9 @@ package br.com.modelos.ScreenMatch.principal;
 
 import br.com.modelos.ScreenMatch.Models.DataSerie;
 import br.com.modelos.ScreenMatch.Models.DateTemporada;
+import br.com.modelos.ScreenMatch.Models.Episodio;
 import br.com.modelos.ScreenMatch.Models.Serie;
+import br.com.modelos.ScreenMatch.repositey.EpisodeoRepository;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDados;
 import br.com.modelos.ScreenMatch.service.Extraitemporada;
@@ -30,7 +32,7 @@ public class Principal2 {
     private static List<DataSerie> dadosserie = new ArrayList<>();
 
 
-    public static void Exibemenu(SerieRepository repositorioSerie) throws Exception {
+    public static void Exibemenu(SerieRepository repositorioSerie, EpisodeoRepository episodeoRepository) throws Exception {
         var opcao = -1;
         System.out.println("SEJA BEM VINDO AO SCREENMATCH");
         while (opcao != 0) {
@@ -52,7 +54,7 @@ public class Principal2 {
                     buscarSerieWeb(repositorioSerie);
                     break;
                 case 2:
-                    extraiepisodeo();
+                    extraiepisodeo(episodeoRepository);
                     break;
 
                 case 0:
@@ -60,7 +62,7 @@ public class Principal2 {
                     break;
 
                 case 3:
-                    listarseriesbuscadas();
+                    listarseriesbuscadas(repositorioSerie);
                     break;
 
                 default:
@@ -99,7 +101,7 @@ public class Principal2 {
         } else {
             Serie serie = new Serie(dataserie);
             r.save(serie);
-            dadosserie.add(dataserie);
+
 
             System.out.println("""
                     
@@ -137,7 +139,7 @@ public class Principal2 {
 
     }
 
-    private static void extraiepisodeo() throws Exception {
+    private static void extraiepisodeo(EpisodeoRepository episodeo) throws Exception {
         DataSerie serie = extraiinformacao();
         List<DateTemporada> Listatemporadas = Extraitemporada.Extraitemporada(serie);
 
@@ -152,15 +154,8 @@ public class Principal2 {
     }
 
 
-    private static void listarseriesbuscadas() throws Exception{
-        List<Serie> listaserie = new ArrayList<>();
-        listaserie = dadosserie.stream().map(d -> {
-            try {
-                return new Serie(d);
-            } catch (Exception e) {
-                throw new RuntimeException(e);
-            }
-        }).collect(Collectors.toList());
+    private static void listarseriesbuscadas(SerieRepository repository) throws Exception{
+        List<Serie> listaserie = repository.findAll();
         listaserie.stream().sorted(Comparator.comparing(Serie::getGenero)).forEach(System.out::println);
     }
 

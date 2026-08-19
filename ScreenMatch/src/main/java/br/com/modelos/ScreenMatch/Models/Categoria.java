@@ -24,6 +24,7 @@ public enum Categoria {
         }
 
         throw new IllegalArgumentException("NENHUMA CATEGORIA ENCONTRADA");
+
     }
 
 

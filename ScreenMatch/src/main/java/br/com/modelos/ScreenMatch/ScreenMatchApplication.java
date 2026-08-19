@@ -24,7 +24,7 @@ public class ScreenMatchApplication implements CommandLineRunner {
     public void run(String... args) throws Exception {
         System.out.println("--- SEJA BEM-VINDO AO SISTEMA DE BUSCA SÉRIE ---");
 //		Principal.exibirMenu();
-        Principal2.Exibemenu(repositorioSerie);
+        Principal2.Exibemenu(repositorioSerie, repositorioEpisodeo);
 
 
     }
