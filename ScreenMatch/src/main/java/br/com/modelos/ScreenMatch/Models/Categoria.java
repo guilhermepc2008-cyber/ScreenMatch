@@ -5,6 +5,9 @@ public enum Categoria {
     ROMANCE("Romance"),
     COMEDIA("Comedy"),
     DRAMA("Drama"),
+    ANIMAÇÃO("Animation"),
+    AVENTURA("Aventura"),
+    TERROR("Horros"),
     CRIME("Crime");
 
     private String categoriaOmdb;

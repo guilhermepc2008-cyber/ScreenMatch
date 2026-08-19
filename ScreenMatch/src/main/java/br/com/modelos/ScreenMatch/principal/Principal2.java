@@ -51,7 +51,6 @@ public class Principal2 {
                 case 1:
                     buscarSerieWeb(repositorioSerie);
                     break;
-
                 case 2:
                     extraiepisodeo();
                     break;
