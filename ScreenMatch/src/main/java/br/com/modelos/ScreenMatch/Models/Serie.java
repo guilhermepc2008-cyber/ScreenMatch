@@ -30,7 +30,7 @@ public class Serie {
     private String poster;
     private String sinopse;
     // Uma serie tem muitos episdeos
-    @OneToMany(mappedBy =  "serie", cascade = CascadeType.ALL)
+    @OneToMany(mappedBy =  "serie", cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private  List<Episodio> episodios = new ArrayList<>();
     @Transient
     private  List<DateTemporada> temporadas = new ArrayList<>();
@@ -58,6 +58,10 @@ public class Serie {
                 .collect(Collectors.toList());
 
         episodios.forEach(e -> e.setSerie(this));
+    }
+
+    public void apresentarTodosEpisdeos(){
+         episodios.forEach(System.out::println);
     }
 
     public void apresentarTop5detodaserie(){

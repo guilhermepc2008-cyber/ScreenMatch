@@ -12,10 +12,7 @@ import br.com.modelos.ScreenMatch.repositey.SerieRepository;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
-import java.util.ArrayList;
-import java.util.Comparator;
-import java.util.List;
-import java.util.Scanner;
+import java.util.*;
 import java.util.stream.Collectors;
 
 public class Principal2 {
@@ -54,7 +51,7 @@ public class Principal2 {
                     buscarSerieWeb(repositorioSerie);
                     break;
                 case 2:
-                    extraiepisodeo(episodeoRepository);
+                    extraiepisodeo(repositorioSerie);
                     break;
 
                 case 0:
@@ -139,24 +136,27 @@ public class Principal2 {
 
     }
 
-    private static void extraiepisodeo(EpisodeoRepository episodeo) throws Exception {
-        DataSerie serie = extraiinformacao();
-        List<DateTemporada> Listatemporadas = Extraitemporada.Extraitemporada(serie);
+    private static void extraiepisodeo(SerieRepository repository) throws Exception {
+        System.out.println("DÍGITE O NOME DAS SÉRIES SALVAN POR VOCÊ QUE VOCÊ DESEJA VISUALIZAR");
+        leitura.nextLine();
+        var nome = leitura.nextLine();
+        Optional<Serie> seriebuscada = repository.findByTituloContainingIgnoreCase(nome);
 
-        Listatemporadas.forEach(t -> {
-            System.out.println("=== TEMPORADA " + t.NumeroTemperoda() + "===");
-            t.episodeos().forEach(e -> System.out.println(String.format("""
-                    NOME: %s
-                    NÚMERO EP: %d
-                    """, e.title(), e.NumeroEpisodeo())));
-
-        });
+        seriebuscada.ifPresentOrElse(e -> {
+            Serie serieencontrada = seriebuscada.get();
+            serieencontrada.apresentarTodosEpisdeos();
+                }
+                ,
+                () -> System.out.println("SERIE NAO ENCONTRADA")
+        );
     }
 
 
     private static void listarseriesbuscadas(SerieRepository repository) throws Exception{
         List<Serie> listaserie = repository.findAll();
         listaserie.stream().sorted(Comparator.comparing(Serie::getGenero)).forEach(System.out::println);
+
+
     }
 
 
