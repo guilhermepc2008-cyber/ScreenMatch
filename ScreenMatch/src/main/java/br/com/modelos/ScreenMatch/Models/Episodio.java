@@ -24,6 +24,10 @@ public class Episodio {
     @JoinColumn(name ="id_serie")
     private Serie serie;
 
+    public Episodio(){
+
+    }
+
     public Episodio(Integer integer, DataEpisodeo d) {
         this.numerotemporada = integer;
         this.title = d.title();
