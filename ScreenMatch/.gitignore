@@ -1,0 +1,2 @@
+# Ignorar dados sensíveis de desenvolvimento local
+src/main/resources/application-dev.properties
