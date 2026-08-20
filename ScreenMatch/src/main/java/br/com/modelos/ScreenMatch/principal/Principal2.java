@@ -70,10 +70,10 @@ public class Principal2 {
     }
 
     private static void buscarSerieWeb(SerieRepository r) throws Exception {
-        DataSerie dataserie = extraiinformacao();
-        if (dataserie.titulo() == null) {
+        Serie dataserie = extraiinformacao();
+        if (dataserie.getTitulo() == null) {
             System.out.println("SERIE NÃO ENCONTRADA");
-        } else if (r.existsByTituloIgnoreCase(dataserie.titulo())) {
+        } else if (r.existsByTituloIgnoreCase(dataserie.getTitulo())) {
             System.out.println("""
                     
                     =========================================
@@ -87,17 +87,16 @@ public class Principal2 {
                     🖼️ Pôster: %s
                     =========================================
                     """.formatted(
-                    dataserie.titulo(),
-                    dataserie.avaliacao(),
-                    dataserie.totalTemperodas(),
-                    dataserie.genero(),
-                    dataserie.atores(),
-                    dataserie.sinospe(),
-                    dataserie.poster()
+                    dataserie.getTitulo(),
+                    dataserie.getAvaliacao(),
+                    dataserie.getTotalTemporadas(),
+                    dataserie.getGenero(),
+                    dataserie.getAtores(),
+                    dataserie.getSinopse(),
+                    dataserie.getPoster()
             ));
         } else {
-            Serie serie = new Serie(dataserie);
-            r.save(serie);
+            r.save(dataserie);
 
 
             System.out.println("""
@@ -113,34 +112,34 @@ public class Principal2 {
                     🖼️ Pôster: %s
                     =========================================
                     """.formatted(
-                    dataserie.titulo(),
-                    dataserie.avaliacao(),
-                    dataserie.totalTemperodas(),
-                    dataserie.genero(),
-                    dataserie.atores(),
-                   dataserie.sinospe(),
-                    dataserie.poster()
+                    dataserie.getTitulo(),
+                    dataserie.getAvaliacao(),
+                    dataserie.getTotalTemporadas(),
+                    dataserie.getGenero(),
+                    dataserie.getAtores(),
+                   dataserie.getSinopse(),
+                    dataserie.getPoster()
             ));
         }
     }
 
-    private static DataSerie extraiinformacao() throws Exception {
-        System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULRTAR");
+    private static Serie extraiinformacao() throws Exception {
+        System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULTAR");
         leitura.nextLine();
         var nomeserie = URLEncoder.encode(leitura.nextLine(), StandardCharsets.UTF_8);
         String enderecoCompleto = ENDERECO1 + nomeserie + ENDERECO2 + CHAVE;
         var json = ConsumoAPI.ObterDados(enderecoCompleto);
         DataSerie serieescolhida = converte.extrairDados(json, DataSerie.class);
-
-        return serieescolhida;
+        Serie serie = new Serie(serieescolhida);
+        return serie;
 
     }
 
     private static void extraiepisodeo(SerieRepository repository) throws Exception {
-        System.out.println("DÍGITE O NOME DAS SÉRIES SALVAN POR VOCÊ QUE VOCÊ DESEJA VISUALIZAR");
+        System.out.println("DÍGITE O NOME DAS SÉRIES SALVA POR VOCÊ QUE VOCÊ DESEJA VISUALIZAR");
         leitura.nextLine();
         var nome = leitura.nextLine();
-        Optional<Serie> seriebuscada = repository.findByTituloContainingIgnoreCase(nome);
+        Optional<Serie> seriebuscada = repository.findByTituloIgnoreCase(nome);
 
         seriebuscada.ifPresentOrElse(e -> {
             Serie serieencontrada = seriebuscada.get();

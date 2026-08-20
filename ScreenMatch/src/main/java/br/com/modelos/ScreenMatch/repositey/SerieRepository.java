@@ -7,6 +7,8 @@ import java.util.Optional;
 
 public interface SerieRepository extends JpaRepository<Serie, Long> {
 
+   // verifica se a serie existe
    boolean existsByTituloIgnoreCase(String Titulo);
-   Optional<Serie> findByTituloContainingIgnoreCase(String nomeSerie);
+   // procura na coluna titulo o titulo da serie e retorna um optional
+   Optional<Serie> findByTituloIgnoreCase(String nomeSerie);
 }
