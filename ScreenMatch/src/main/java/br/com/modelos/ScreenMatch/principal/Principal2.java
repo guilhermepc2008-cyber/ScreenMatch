@@ -138,7 +138,7 @@ public class Principal2 {
 
     private static void listarseriesbuscadas(SerieRepository repository) throws Exception{
         series = repository.findAll();
-        series.stream().sorted(Comparator.comparing(Serie::getGenero)).forEach(System.out::println);
+        series.stream().sorted(Comparator.comparing(Serie::getTitulo)).forEach(System.out::println);
 
 
     }
