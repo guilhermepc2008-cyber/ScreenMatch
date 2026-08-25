@@ -27,6 +27,7 @@ public class Principal2 {
     private static ConverteDados converte = new ConverteDados();
 
     private static List<DataSerie> dadosserie = new ArrayList<>();
+    private static List<Serie> series = new ArrayList<>();
 
 
     public static void Exibemenu(SerieRepository repositorioSerie, EpisodeoRepository episodeoRepository) throws Exception {
@@ -70,35 +71,12 @@ public class Principal2 {
     }
 
     private static void buscarSerieWeb(SerieRepository r) throws Exception {
-        Serie dataserie = extraiinformacao();
+        Serie dataserie = extraiinformacao(r);
         if (dataserie.getTitulo() == null) {
             System.out.println("SERIE NÃO ENCONTRADA");
-        } else if (r.existsByTituloIgnoreCase(dataserie.getTitulo())) {
-            System.out.println("""
-                    
-                    =========================================
-                    🎬 SÉRIE ENCONTRADA: %s
-                    =========================================
-                    ⭐ Avaliação: %s
-                    📺 Temporadas: %d
-                    🎭 Gênero(s): %s
-                    👥 Elenco: %s
-                    📝 Sinopse: %s
-                    🖼️ Pôster: %s
-                    =========================================
-                    """.formatted(
-                    dataserie.getTitulo(),
-                    dataserie.getAvaliacao(),
-                    dataserie.getTotalTemporadas(),
-                    dataserie.getGenero(),
-                    dataserie.getAtores(),
-                    dataserie.getSinopse(),
-                    dataserie.getPoster()
-            ));
-        } else {
+        }
+        else {
             r.save(dataserie);
-
-
             System.out.println("""
                     
                     =========================================
@@ -123,10 +101,16 @@ public class Principal2 {
         }
     }
 
-    private static Serie extraiinformacao() throws Exception {
+    private static Serie extraiinformacao(SerieRepository repository) throws Exception {
         System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULTAR");
         leitura.nextLine();
-        var nomeserie = URLEncoder.encode(leitura.nextLine(), StandardCharsets.UTF_8);
+        var nome = leitura.nextLine();
+        Optional<Serie> seriebuscada = repository.findByTituloIgnoreCase(nome);
+        if(seriebuscada.isPresent()){
+            return seriebuscada.get();
+        }
+        else {
+        var nomeserie = URLEncoder.encode(nome, StandardCharsets.UTF_8);
         String enderecoCompleto = ENDERECO1 + nomeserie + ENDERECO2 + CHAVE;
         var json = ConsumoAPI.ObterDados(enderecoCompleto);
         DataSerie serieescolhida = converte.extrairDados(json, DataSerie.class);
@@ -134,6 +118,7 @@ public class Principal2 {
         return serie;
 
     }
+        }
 
     private static void extraiepisodeo(SerieRepository repository) throws Exception {
         System.out.println("DÍGITE O NOME DAS SÉRIES SALVA POR VOCÊ QUE VOCÊ DESEJA VISUALIZAR");
@@ -152,8 +137,8 @@ public class Principal2 {
 
 
     private static void listarseriesbuscadas(SerieRepository repository) throws Exception{
-        List<Serie> listaserie = repository.findAll();
-        listaserie.stream().sorted(Comparator.comparing(Serie::getGenero)).forEach(System.out::println);
+        series = repository.findAll();
+        series.stream().sorted(Comparator.comparing(Serie::getGenero)).forEach(System.out::println);
 
 
     }
