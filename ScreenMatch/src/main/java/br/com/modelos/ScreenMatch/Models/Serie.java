@@ -101,6 +101,10 @@ public class Serie {
         return titulo;
     }
 
+    public Long getId() {
+        return id;
+    }
+
     public void setTitulo(String titulo) {
         this.titulo = titulo;
     }

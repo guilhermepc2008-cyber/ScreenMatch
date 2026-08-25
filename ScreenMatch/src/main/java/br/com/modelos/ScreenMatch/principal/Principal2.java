@@ -76,7 +76,9 @@ public class Principal2 {
             System.out.println("SERIE NÃO ENCONTRADA");
         }
         else {
-            r.save(dataserie);
+            if(dataserie.getId() == null){
+                r.save(dataserie);
+            }
             System.out.println("""
                     
                     =========================================
@@ -115,6 +117,7 @@ public class Principal2 {
         var json = ConsumoAPI.ObterDados(enderecoCompleto);
         DataSerie serieescolhida = converte.extrairDados(json, DataSerie.class);
         Serie serie = new Serie(serieescolhida);
+
         return serie;
 
     }
