@@ -107,7 +107,7 @@ public class Principal2 {
         System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULTAR");
         leitura.nextLine();
         var nome = leitura.nextLine();
-        Optional<Serie> seriebuscada = repository.findByTituloIgnoreCase(nome);
+        Optional<Serie> seriebuscada = repository.findByTituloContainingIgnoreCase(nome);
         if(seriebuscada.isPresent()){
             return seriebuscada.get();
         }

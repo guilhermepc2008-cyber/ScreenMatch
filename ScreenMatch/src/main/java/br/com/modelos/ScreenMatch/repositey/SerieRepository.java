@@ -10,5 +10,6 @@ public interface SerieRepository extends JpaRepository<Serie, Long> {
    // verifica se a serie existe
    boolean existsByTituloIgnoreCase(String Titulo);
    // procura na coluna titulo o titulo da serie e retorna um optional
+   Optional<Serie> findByTituloContainingIgnoreCase(String nomeSerie);
    Optional<Serie> findByTituloIgnoreCase(String nomeSerie);
 }
