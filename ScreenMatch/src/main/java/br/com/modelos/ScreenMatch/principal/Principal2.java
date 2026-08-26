@@ -9,6 +9,7 @@ import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDados;
 import br.com.modelos.ScreenMatch.service.Extraitemporada;
 import br.com.modelos.ScreenMatch.repositey.SerieRepository;
+import br.com.modelos.ScreenMatch.service.SerieService;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
@@ -29,8 +30,10 @@ public class Principal2 {
     private static List<DataSerie> dadosserie = new ArrayList<>();
     private static List<Serie> series = new ArrayList<>();
 
+    private static SerieService servicos = new SerieService();
 
-    public static void Exibemenu(SerieRepository repositorioSerie, EpisodeoRepository episodeoRepository) throws Exception {
+
+    public static void Exibemenu() throws Exception {
         var opcao = -1;
         System.out.println("SEJA BEM VINDO AO SCREENMATCH");
         while (opcao != 0) {
@@ -49,10 +52,10 @@ public class Principal2 {
             switch (opcao) {
 
                 case 1:
-                    buscarSerieWeb(repositorioSerie);
+                    buscarSerieWeb();
                     break;
                 case 2:
-                    extraiepisodeo(repositorioSerie);
+                    extraiepisodeo();
                     break;
 
                 case 0:
@@ -60,7 +63,7 @@ public class Principal2 {
                     break;
 
                 case 3:
-                    listarseriesbuscadas(repositorioSerie);
+                    listarseriesbuscadas();
                     break;
 
                 default:
@@ -70,14 +73,14 @@ public class Principal2 {
         }
     }
 
-    private static void buscarSerieWeb(SerieRepository r) throws Exception {
-        Serie dataserie = extraiinformacao(r);
+    private static void buscarSerieWeb() throws Exception {
+        Serie dataserie = extraiinformacao();
         if (dataserie.getTitulo() == null) {
             System.out.println("SERIE NÃO ENCONTRADA");
         }
         else {
             if(dataserie.getId() == null){
-                r.save(dataserie);
+                servicos.Salvarserie(dataserie);
             }
             System.out.println("""
                     
@@ -103,11 +106,11 @@ public class Principal2 {
         }
     }
 
-    private static Serie extraiinformacao(SerieRepository repository) throws Exception {
+    private static Serie extraiinformacao() throws Exception {
         System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULTAR");
         leitura.nextLine();
         var nome = leitura.nextLine();
-        Optional<Serie> seriebuscada = repository.findByTituloContainingIgnoreCase(nome);
+        Optional<Serie> seriebuscada = servicos.Buscarseriepelotrecho(nome);
         if(seriebuscada.isPresent()){
             return seriebuscada.get();
         }
@@ -123,11 +126,11 @@ public class Principal2 {
     }
         }
 
-    private static void extraiepisodeo(SerieRepository repository) throws Exception {
+    private static void extraiepisodeo() throws Exception {
         System.out.println("DÍGITE O NOME DAS SÉRIES SALVA POR VOCÊ QUE VOCÊ DESEJA VISUALIZAR");
         leitura.nextLine();
         var nome = leitura.nextLine();
-        Optional<Serie> seriebuscada = repository.findByTituloIgnoreCase(nome);
+        Optional<Serie> seriebuscada = servicos.BuscarSeriepelonomeinteiro(nome);
 
         seriebuscada.ifPresentOrElse(e -> {
             Serie serieencontrada = seriebuscada.get();
@@ -139,8 +142,8 @@ public class Principal2 {
     }
 
 
-    private static void listarseriesbuscadas(SerieRepository repository) throws Exception{
-        series = repository.findAll();
+    private static void listarseriesbuscadas() throws Exception{
+        series = servicos.Listarserie();
         series.stream().sorted(Comparator.comparing(Serie::getTitulo)).forEach(System.out::println);
 
 
