@@ -3,6 +3,7 @@ package br.com.modelos.ScreenMatch.repositey;
 import br.com.modelos.ScreenMatch.Models.Serie;
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.List;
 import java.util.Optional;
 
 public interface SerieRepository extends JpaRepository<Serie, Long> {
@@ -12,4 +13,5 @@ public interface SerieRepository extends JpaRepository<Serie, Long> {
    // procura na coluna titulo o titulo da serie e retorna um optional
    Optional<Serie> findByTituloContainingIgnoreCase(String nomeSerie);
    Optional<Serie> findByTituloIgnoreCase(String nomeSerie);
+   List<Serie> findByAtoresContainingIgnoreCase(String nome);
 }

@@ -19,18 +19,18 @@ import java.util.*;
 import java.util.stream.Collectors;
 @Component
 public class Principal2 {
-    private static Scanner leitura = new Scanner(System.in);
+    private  Scanner leitura = new Scanner(System.in);
 
-    private static final String CHAVE = System.getenv("APIKEY");
+    private  final String CHAVE = System.getenv("APIKEY");
 
-    private static final String ENDERECO1 = "http://www.omdbapi.com/?t=";
+    private  final String ENDERECO1 = "http://www.omdbapi.com/?t=";
 
-    private static final String ENDERECO2 = "&apikey=";
+    private  final String ENDERECO2 = "&apikey=";
 
-    private static ConverteDados converte = new ConverteDados();
+    private  ConverteDados converte = new ConverteDados();
 
-    private static List<DataSerie> dadosserie = new ArrayList<>();
-    private static List<Serie> series = new ArrayList<>();
+    private  List<DataSerie> dadosserie = new ArrayList<>();
+    private  List<Serie> series = new ArrayList<>();
 
     @Autowired
     SerieService servicos;
@@ -46,11 +46,13 @@ public class Principal2 {
                     1 - BUSCAR SÉRIE
                     2 - BUSCAR EPISÓDEO
                     3 - MOSTRAR SERIES BUSCADAS
+                    4 - MOSTRAR SERIES QUE UM ATOR ATUOU
                     0 - SAIR
                     
                     """);
 
             opcao = leitura.nextInt();
+            leitura.nextLine();
 
             switch (opcao) {
 
@@ -68,12 +70,22 @@ public class Principal2 {
                 case 3:
                     listarseriesbuscadas();
                     break;
+                case 4:
+                    buscarSeriesporautor();
+                    break;
 
                 default:
                     System.out.println("O QUE VOCÊ DIGITOU NÃO CORRESPONDE AO MENU");
 
             }
         }
+    }
+
+    private void buscarSeriesporautor() {
+        System.out.println("QUAL NOME DO AUTOR VOCÊ DESEJA BUSCAR?");
+        var nome = leitura.nextLine();
+        List<Serie> serieencontradas = servicos.Buscarseriepeloautor(nome);
+        serieencontradas.forEach(System.out::println);
     }
 
     private void buscarSerieWeb() throws Exception {
@@ -111,7 +123,6 @@ public class Principal2 {
 
     private  Serie extraiinformacao() throws Exception {
         System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULTAR");
-        leitura.nextLine();
         var nome = leitura.nextLine();
         Optional<Serie> seriebuscada = servicos.Buscarseriepelotrecho(nome);
         if(seriebuscada.isPresent()){
@@ -131,7 +142,6 @@ public class Principal2 {
 
     private void extraiepisodeo() throws Exception {
         System.out.println("DÍGITE O NOME DAS SÉRIES SALVA POR VOCÊ QUE VOCÊ DESEJA VISUALIZAR");
-        leitura.nextLine();
         var nome = leitura.nextLine();
         Optional<Serie> seriebuscada = servicos.BuscarSeriepelonomeinteiro(nome);
 

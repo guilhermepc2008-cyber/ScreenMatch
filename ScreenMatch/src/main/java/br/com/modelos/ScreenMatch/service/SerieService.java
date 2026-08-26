@@ -25,21 +25,28 @@ public class SerieService {
     public Optional<Serie> Buscarseriepelotrecho(String trecho){
         return serieRepository.findByTituloContainingIgnoreCase(trecho);
     }
-
+    // BUSCA SERIE PELO NOME INTEIRO
     public Optional<Serie> BuscarSeriepelonomeinteiro(String titulo){
         return serieRepository.findByTituloIgnoreCase(titulo);
     }
 
+    // SALVA UMA SÉRIE
     public void Salvarserie(Serie serie){
         serieRepository.save(serie);
     }
 
+    // SALVA UM EPISÓDEO
     public void Salvarepisodeo(Episodio episodeo){
         episodeoRepository.save(episodeo);
     }
 
+    // RETORNA TODAS AS SERIES
     public List<Serie> Listarserie(){
         return serieRepository.findAll();
+    }
+
+    public List<Serie> Buscarseriepeloautor(String nome_autor){
+        return serieRepository.findByAtoresContainingIgnoreCase(nome_autor);
     }
 
 
