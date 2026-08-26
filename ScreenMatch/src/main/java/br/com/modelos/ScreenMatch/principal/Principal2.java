@@ -10,12 +10,14 @@ import br.com.modelos.ScreenMatch.service.ConverteDados;
 import br.com.modelos.ScreenMatch.service.Extraitemporada;
 import br.com.modelos.ScreenMatch.repositey.SerieRepository;
 import br.com.modelos.ScreenMatch.service.SerieService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.*;
 import java.util.stream.Collectors;
-
+@Component
 public class Principal2 {
     private static Scanner leitura = new Scanner(System.in);
 
@@ -30,10 +32,11 @@ public class Principal2 {
     private static List<DataSerie> dadosserie = new ArrayList<>();
     private static List<Serie> series = new ArrayList<>();
 
-    private static SerieService servicos = new SerieService();
+    @Autowired
+    SerieService servicos;
 
 
-    public static void Exibemenu() throws Exception {
+    public  void Exibemenu() throws Exception {
         var opcao = -1;
         System.out.println("SEJA BEM VINDO AO SCREENMATCH");
         while (opcao != 0) {
@@ -73,7 +76,7 @@ public class Principal2 {
         }
     }
 
-    private static void buscarSerieWeb() throws Exception {
+    private void buscarSerieWeb() throws Exception {
         Serie dataserie = extraiinformacao();
         if (dataserie.getTitulo() == null) {
             System.out.println("SERIE NÃO ENCONTRADA");
@@ -106,7 +109,7 @@ public class Principal2 {
         }
     }
 
-    private static Serie extraiinformacao() throws Exception {
+    private  Serie extraiinformacao() throws Exception {
         System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULTAR");
         leitura.nextLine();
         var nome = leitura.nextLine();
@@ -126,7 +129,7 @@ public class Principal2 {
     }
         }
 
-    private static void extraiepisodeo() throws Exception {
+    private void extraiepisodeo() throws Exception {
         System.out.println("DÍGITE O NOME DAS SÉRIES SALVA POR VOCÊ QUE VOCÊ DESEJA VISUALIZAR");
         leitura.nextLine();
         var nome = leitura.nextLine();
@@ -142,7 +145,7 @@ public class Principal2 {
     }
 
 
-    private static void listarseriesbuscadas() throws Exception{
+    private  void listarseriesbuscadas() throws Exception{
         series = servicos.Listarserie();
         series.stream().sorted(Comparator.comparing(Serie::getTitulo)).forEach(System.out::println);
 

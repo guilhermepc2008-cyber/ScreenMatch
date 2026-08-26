@@ -10,6 +10,8 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
 public class ScreenMatchApplication implements CommandLineRunner {
+    @Autowired
+    Principal2 principal2;
 
 
     public static void main(String[] args) {
@@ -21,7 +23,7 @@ public class ScreenMatchApplication implements CommandLineRunner {
     public void run(String... args) throws Exception {
         System.out.println("--- SEJA BEM-VINDO AO SISTEMA DE BUSCA SÉRIE ---");
 //		Principal.exibirMenu();
-        Principal2.Exibemenu();
+        principal2.Exibemenu();
 
 
     }
