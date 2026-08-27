@@ -1,9 +1,6 @@
 package br.com.modelos.ScreenMatch.principal;
 
-import br.com.modelos.ScreenMatch.Models.DataSerie;
-import br.com.modelos.ScreenMatch.Models.DateTemporada;
-import br.com.modelos.ScreenMatch.Models.Episodio;
-import br.com.modelos.ScreenMatch.Models.Serie;
+import br.com.modelos.ScreenMatch.Models.*;
 import br.com.modelos.ScreenMatch.repositey.EpisodeoRepository;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDados;
@@ -47,6 +44,8 @@ public class Principal2 {
                     2 - BUSCAR EPISÓDEO
                     3 - MOSTRAR SERIES BUSCADAS
                     4 - MOSTRAR SERIES QUE UM ATOR ATUOU
+                    5 - AS TOP 10 SERIES DA PLATAFORMA
+                    6 - BUSCAR SERIE POR CATEGORIA
                     0 - SAIR
                     
                     """);
@@ -73,11 +72,42 @@ public class Principal2 {
                 case 4:
                     buscarSeriesporautor();
                     break;
+                case 5:
+                    apresentarTop5Serie();
+                    break;
+                case 6:
+                    buscarseriescategorias();
+                    break;
 
                 default:
                     System.out.println("O QUE VOCÊ DIGITOU NÃO CORRESPONDE AO MENU");
 
             }
+        }
+    }
+
+    private void buscarseriescategorias() {
+        System.out.println("DIGITE A CATEGORIA QUE VOC6E DESEJA VER");
+        var  categoria = leitura.nextLine();
+        List<Serie> seriesencontradas = servicos.buscarseriepelacategoria(Categoria.encontrarENum(categoria));
+        if(seriesencontradas.isEmpty()){
+            System.out.println("NENHUMA SERIE ENCONTRADA");
+        }  else {
+            seriesencontradas.forEach(System.out::println);
+        }
+    }
+
+    private void apresentarTop5Serie() {
+        List<Serie> serieencontradas = servicos.apresentartop10();
+        if(serieencontradas.isEmpty()){
+            System.out.println("NENHUMA SÉRIE ENCONTRADA, SEU BANCO ESTA VAZIO ");
+        } else {
+            int cont = 1;
+           for (Serie serie : serieencontradas){
+               System.out.println("TOP " + cont);
+               System.out.println(serie);
+               cont++;
+           }
         }
     }
 

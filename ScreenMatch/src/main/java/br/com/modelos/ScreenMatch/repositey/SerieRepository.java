@@ -1,5 +1,6 @@
 package br.com.modelos.ScreenMatch.repositey;
 
+import br.com.modelos.ScreenMatch.Models.Categoria;
 import br.com.modelos.ScreenMatch.Models.Serie;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -15,4 +16,7 @@ public interface SerieRepository extends JpaRepository<Serie, Long> {
    Optional<Serie> findByTituloIgnoreCase(String nomeSerie);
    List<Serie> findByAtoresContainingIgnoreCase(String nome);
    List<Serie> findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(String nome, Double nota);
+   List<Serie> findTop10ByOrderByAvaliacaoDesc();
+   List<Serie> findByGenero(Categoria categoria);
+
 }

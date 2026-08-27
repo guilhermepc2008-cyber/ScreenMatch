@@ -1,5 +1,6 @@
 package br.com.modelos.ScreenMatch.service;
 
+import br.com.modelos.ScreenMatch.Models.Categoria;
 import br.com.modelos.ScreenMatch.Models.Episodio;
 import br.com.modelos.ScreenMatch.Models.Serie;
 import br.com.modelos.ScreenMatch.repositey.EpisodeoRepository;
@@ -51,6 +52,14 @@ public class SerieService {
 
     public List<Serie> Buscarseriepeloautormaisnota(String nome){
         return serieRepository.findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(nome, 8.5);
+    }
+
+    public List<Serie> apresentartop10(){
+        return serieRepository.findTop10ByOrderByAvaliacaoDesc();
+    }
+
+    public List<Serie> buscarseriepelacategoria(Categoria categoria){
+        return serieRepository.findByGenero(categoria);
     }
 
 
