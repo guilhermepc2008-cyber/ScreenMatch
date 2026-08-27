@@ -49,5 +49,9 @@ public class SerieService {
         return serieRepository.findByAtoresContainingIgnoreCase(nome_autor);
     }
 
+    public List<Serie> Buscarseriepeloautormaisnota(String nome){
+        return serieRepository.findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(nome, 8.5);
+    }
+
 
 }

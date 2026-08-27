@@ -14,4 +14,5 @@ public interface SerieRepository extends JpaRepository<Serie, Long> {
    Optional<Serie> findByTituloContainingIgnoreCase(String nomeSerie);
    Optional<Serie> findByTituloIgnoreCase(String nomeSerie);
    List<Serie> findByAtoresContainingIgnoreCase(String nome);
+   List<Serie> findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(String nome, Double nota);
 }

@@ -84,8 +84,12 @@ public class Principal2 {
     private void buscarSeriesporautor() {
         System.out.println("QUAL NOME DO AUTOR VOCÊ DESEJA BUSCAR?");
         var nome = leitura.nextLine();
-        List<Serie> serieencontradas = servicos.Buscarseriepeloautor(nome);
-        serieencontradas.forEach(System.out::println);
+        List<Serie> serieencontradas = servicos.Buscarseriepeloautormaisnota(nome);
+        if(serieencontradas.isEmpty()){
+            System.out.println("NENHUMA SÉRIE ENCONTRADA PARA O(A) ATOR(A) " + nome);
+        } else {
+            serieencontradas.forEach(System.out::println);
+        }
     }
 
     private void buscarSerieWeb() throws Exception {
