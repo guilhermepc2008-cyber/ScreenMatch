@@ -64,36 +64,6 @@ public class Serie {
          episodios.forEach(System.out::println);
     }
 
-    public void apresentarTop5detodaserie(){
-        episodios.stream()
-                .filter(e -> e.getAvaliacao() > 0.0)
-                .sorted(Comparator.comparing(Episodio::getAvaliacao).reversed())
-                .limit(5).
-                forEach(e -> System.out.println(String.format("""
-                        NOME DO EPISÓDEO: %s
-                        AVALIAÇÃO: %2.f
-                        """, e.getTitle(), e.getAvaliacao())));
-    }
-
-    public void apresentarTop5decadatemporada(){
-        temporadas.stream().forEach(t -> {
-            System.out.println("TEMPORADA: " + t.NumeroTemperoda());
-
-            t.episodeos()
-                    .stream()
-                    .filter(e-> !e.avaliacao().equalsIgnoreCase("N/A"))
-                    .sorted(Comparator.comparing((DataEpisodeo e) -> Double.parseDouble(e.avaliacao()))
-                            .reversed())
-                    .limit(5).  forEach(e -> System.out.println(String.format("""
-                        NOME DO EPISÓDEO: %s
-                        AVALIAÇÃO: %s
-                        """, e.title(), e.avaliacao())));
-        });
-    }
-
-
-
-
 
     // --- GETTERS E SETTERS ---
 
