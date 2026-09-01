@@ -17,7 +17,9 @@ public class ConsumoAPI {
 
         } catch (InterruptedException | IOException a) {
             System.out.println("ERRO NA CONEXÃO COM O SERVIDOR");
+
         }
+
         String json = response.body();
 
         return json;

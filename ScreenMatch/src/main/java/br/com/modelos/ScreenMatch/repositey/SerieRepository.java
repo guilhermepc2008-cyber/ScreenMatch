@@ -18,5 +18,6 @@ public interface SerieRepository extends JpaRepository<Serie, Long> {
    List<Serie> findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(String nome, Double nota);
    List<Serie> findTop10ByOrderByAvaliacaoDesc();
    List<Serie> findByGenero(Categoria categoria);
+   List<Serie> findByTotalTemporadasLessThanEqualAndAvaliacaoGreaterThanEqual(Integer totalTemporadas, Double avaliacao);
 
 }

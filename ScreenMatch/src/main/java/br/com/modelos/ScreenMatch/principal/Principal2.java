@@ -46,6 +46,7 @@ public class Principal2 {
                     4 - MOSTRAR SERIES QUE UM ATOR ATUOU
                     5 - AS TOP 10 SERIES DA PLATAFORMA
                     6 - BUSCAR SERIE POR CATEGORIA
+                    7 - BUSCAR SERIE COM UM NÚMERO MAXIMO DE TEMPORADAS E COM AS MELHORES AVALIAÇÕES
                     0 - SAIR
                     
                     """);
@@ -78,6 +79,8 @@ public class Principal2 {
                 case 6:
                     buscarseriescategorias();
                     break;
+                case 7: 
+                    buscarseriecomnumerotemporadaeavaliacao();
 
                 default:
                     System.out.println("O QUE VOCÊ DIGITOU NÃO CORRESPONDE AO MENU");
@@ -86,10 +89,21 @@ public class Principal2 {
         }
     }
 
+    private void buscarseriecomnumerotemporadaeavaliacao() {
+        System.out.println("DIGITE A QUANTIDADE DE TEMPORADAS MÁXIMA QUE VOCÊ DESEJA ESTABELECER");
+        Integer numero = leitura.nextInt();
+        List<Serie> serieencontradas = servicos.buscarSeriacMaxTemporada(numero);
+        if(serieencontradas.isEmpty()){
+            System.out.println("NENHUMA SÉRIE ENCONTRADA");
+        } else {
+            serieencontradas.forEach(System.out::println);
+        }
+    }
+
     private void buscarseriescategorias() {
         System.out.println("DIGITE A CATEGORIA QUE VOC6E DESEJA VER");
         var  categoria = leitura.nextLine();
-        List<Serie> seriesencontradas = servicos.buscarseriepelacategoria(Categoria.encontrarENum(categoria));
+        List<Serie> seriesencontradas = servicos.buscarSerieCategoria(Categoria.encontrarENum(categoria));
         if(seriesencontradas.isEmpty()){
             System.out.println("NENHUMA SERIE ENCONTRADA");
         }  else {
@@ -98,7 +112,7 @@ public class Principal2 {
     }
 
     private void apresentarTop5Serie() {
-        List<Serie> serieencontradas = servicos.apresentartop10();
+        List<Serie> serieencontradas = servicos.apresentarTop10();
         if(serieencontradas.isEmpty()){
             System.out.println("NENHUMA SÉRIE ENCONTRADA, SEU BANCO ESTA VAZIO ");
         } else {
@@ -114,7 +128,7 @@ public class Principal2 {
     private void buscarSeriesporautor() {
         System.out.println("QUAL NOME DO AUTOR VOCÊ DESEJA BUSCAR?");
         var nome = leitura.nextLine();
-        List<Serie> serieencontradas = servicos.Buscarseriepeloautormaisnota(nome);
+        List<Serie> serieencontradas = servicos.buscarSerieAutorMaisNota(nome);
         if(serieencontradas.isEmpty()){
             System.out.println("NENHUMA SÉRIE ENCONTRADA PARA O(A) ATOR(A) " + nome);
         } else {
@@ -129,7 +143,7 @@ public class Principal2 {
         }
         else {
             if(dataserie.getId() == null){
-                servicos.Salvarserie(dataserie);
+                servicos.salvarSerie(dataserie);
             }
             System.out.println("""
                     
@@ -158,7 +172,7 @@ public class Principal2 {
     private  Serie extraiinformacao() throws Exception {
         System.out.println("DÍGITE O NOME DA SÉRIE QUE DESEJA CONSULTAR");
         var nome = leitura.nextLine();
-        Optional<Serie> seriebuscada = servicos.Buscarseriepelotrecho(nome);
+        Optional<Serie> seriebuscada = servicos.buscarseriepelotrecho(nome);
         if(seriebuscada.isPresent()){
             return seriebuscada.get();
         }
@@ -177,7 +191,7 @@ public class Principal2 {
     private void extraiepisodeo() throws Exception {
         System.out.println("DÍGITE O NOME DAS SÉRIES SALVA POR VOCÊ QUE VOCÊ DESEJA VISUALIZAR");
         var nome = leitura.nextLine();
-        Optional<Serie> seriebuscada = servicos.BuscarSeriepelonomeinteiro(nome);
+        Optional<Serie> seriebuscada = servicos.buscarSeriepelonomeinteiro(nome);
 
         seriebuscada.ifPresentOrElse(e -> {
             Serie serieencontrada = seriebuscada.get();
@@ -190,7 +204,7 @@ public class Principal2 {
 
 
     private  void listarseriesbuscadas() throws Exception{
-        series = servicos.Listarserie();
+        series = servicos.listarSerie();
         series.stream().sorted(Comparator.comparing(Serie::getTitulo)).forEach(System.out::println);
 
 

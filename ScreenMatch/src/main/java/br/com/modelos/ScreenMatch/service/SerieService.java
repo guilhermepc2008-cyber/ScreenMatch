@@ -19,47 +19,51 @@ public class SerieService {
     EpisodeoRepository episodeoRepository;
 
     //VERIFICA SE  A SERIE EXISTE
-    public  boolean VerificaraSerieexiste(String nome){
+    public  boolean verificarSerieExiste(String nome){
         return serieRepository.existsByTituloIgnoreCase(nome);
     }
     // RETORNA A SERIE ENCONTRADA SOMENTE PELO TRECHO
-    public Optional<Serie> Buscarseriepelotrecho(String trecho){
+    public Optional<Serie> buscarseriepelotrecho(String trecho){
         return serieRepository.findByTituloContainingIgnoreCase(trecho);
     }
     // BUSCA SERIE PELO NOME INTEIRO
-    public Optional<Serie> BuscarSeriepelonomeinteiro(String titulo){
+    public Optional<Serie> buscarSeriepelonomeinteiro(String titulo){
         return serieRepository.findByTituloIgnoreCase(titulo);
     }
 
     // SALVA UMA SÉRIE
-    public void Salvarserie(Serie serie){
+    public void salvarSerie(Serie serie){
         serieRepository.save(serie);
     }
 
     // SALVA UM EPISÓDEO
-    public void Salvarepisodeo(Episodio episodeo){
+    public void salvarEpisodeo(Episodio episodeo){
         episodeoRepository.save(episodeo);
     }
 
     // RETORNA TODAS AS SERIES
-    public List<Serie> Listarserie(){
+    public List<Serie> listarSerie(){
         return serieRepository.findAll();
     }
 
-    public List<Serie> Buscarseriepeloautor(String nome_autor){
+    public List<Serie> buscarSerieAutor(String nome_autor){
         return serieRepository.findByAtoresContainingIgnoreCase(nome_autor);
     }
 
-    public List<Serie> Buscarseriepeloautormaisnota(String nome){
+    public List<Serie> buscarSerieAutorMaisNota(String nome){
         return serieRepository.findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(nome, 8.5);
     }
 
-    public List<Serie> apresentartop10(){
+    public List<Serie> apresentarTop10(){
         return serieRepository.findTop10ByOrderByAvaliacaoDesc();
     }
 
-    public List<Serie> buscarseriepelacategoria(Categoria categoria){
+    public List<Serie> buscarSerieCategoria(Categoria categoria){
         return serieRepository.findByGenero(categoria);
+    }
+
+    public List<Serie> buscarSeriacMaxTemporada(Integer tempordada){
+        return serieRepository.findByTotalTemporadasLessThanEqualAndAvaliacaoGreaterThanEqual(tempordada, 8.5);
     }
 
 
