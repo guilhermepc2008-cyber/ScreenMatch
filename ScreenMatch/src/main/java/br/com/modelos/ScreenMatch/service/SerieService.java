@@ -51,7 +51,7 @@ public class SerieService {
     }
 
     public List<Serie> buscarSerieAutorMaisNota(String nome){
-        return serieRepository.findByAtoresContainingIgnoreCaseAndAvaliacaoGreaterThanEqual(nome, 8.5);
+        return serieRepository.buscaporatores(nome);
     }
 
     public List<Serie> apresentarTop10(){
@@ -63,7 +63,11 @@ public class SerieService {
     }
 
     public List<Serie> buscarSeriacMaxTemporada(Integer tempordada){
-        return serieRepository.findByTotalTemporadasLessThanEqualAndAvaliacaoGreaterThanEqual(tempordada, 8.5);
+        return serieRepository.seriesporTemporadaeAvaliacao(tempordada);
+    }
+
+    public List<Episodio> episodeodaSerie(Serie serie){
+        return episodeoRepository.findBySerie(serie);
     }
 
 

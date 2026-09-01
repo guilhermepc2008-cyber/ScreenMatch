@@ -189,17 +189,9 @@ public class Principal2 {
         }
 
     private void extraiepisodeo() throws Exception {
-        System.out.println("DÍGITE O NOME DAS SÉRIES SALVA POR VOCÊ QUE VOCÊ DESEJA VISUALIZAR");
-        var nome = leitura.nextLine();
-        Optional<Serie> seriebuscada = servicos.buscarSeriepelonomeinteiro(nome);
-
-        seriebuscada.ifPresentOrElse(e -> {
-            Serie serieencontrada = seriebuscada.get();
-            serieencontrada.apresentarTodosEpisdeos();
-                }
-                ,
-                () -> System.out.println("SERIE NAO ENCONTRADA")
-        );
+        Serie serie = extraiinformacao();
+        List<Episodio> episodeo = servicos.episodeodaSerie(serie);
+        episodeo.forEach(System.out::println);
     }
 
 
