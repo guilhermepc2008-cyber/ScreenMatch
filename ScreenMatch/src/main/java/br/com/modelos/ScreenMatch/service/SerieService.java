@@ -55,7 +55,7 @@ public class SerieService {
     }
 
     public List<Serie> apresentarTop10(){
-        return serieRepository.findTop10ByOrderByAvaliacaoDesc();
+        return serieRepository.top10Series();
     }
 
     public List<Serie> buscarSerieCategoria(Categoria categoria){
