@@ -1,0 +1,104 @@
+package br.com.modelos.ScreenMatch.service;
+
+import br.com.modelos.ScreenMatch.Models.Categoria;
+import br.com.modelos.ScreenMatch.Models.Episodio;
+import br.com.modelos.ScreenMatch.Models.Serie;
+import br.com.modelos.ScreenMatch.repositey.EpisodeoRepository;
+import br.com.modelos.ScreenMatch.repositey.SerieRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.Comparator;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
+@Service
+public class RepositoryService {
+    @Autowired
+    SerieRepository serieRepository;
+    @Autowired
+    EpisodeoRepository episodeoRepository;
+
+    //VERIFICA SE  A SERIE EXISTE
+    public boolean verificarSerieExiste(String nome) {
+        return serieRepository.existsByTituloIgnoreCase(nome);
+    }
+
+    // RETORNA A SERIE ENCONTRADA SOMENTE PELO TRECHO
+    public Optional<Serie> buscarseriepelotrecho(String trecho) {
+        return serieRepository.findByTituloContainingIgnoreCase(trecho);
+    }
+
+    // BUSCA SERIE PELO NOME INTEIRO
+    public Optional<Serie> buscarSeriepelonomeinteiro(String titulo) {
+        return serieRepository.findByTituloIgnoreCase(titulo);
+    }
+
+    // SALVA UMA SÉRIE
+    public void salvarSerie(Serie serie) {
+        serieRepository.save(serie);
+    }
+
+    // SALVA UM EPISÓDEO
+    public void salvarEpisodeo(Episodio episodeo) {
+        episodeoRepository.save(episodeo);
+    }
+
+    // RETORNA TODAS AS SERIES
+    public List<Serie> listarSerie() {
+        return serieRepository.findAll();
+    }
+
+    // BUSCA UMA LISTA QUE CONTENHA O NOME DE DETERMINADO AUTOR
+    public List<Serie> buscarSerieAutor(String nome_autor) {
+        return serieRepository.findByAtoresContainingIgnoreCase(nome_autor);
+    }
+
+    // BUSCAR AS SERIES  COM MAIS NOTA DE UM ATOR
+    public List<Serie> buscarSerieAutorMaisNota(String nome) {
+        return serieRepository.buscaporatores(nome);
+    }
+
+    // APRESENTA AS TOP 10 MELHORES SERIES
+    public List<Serie> apresentarTop10() {
+        return serieRepository.top10Series();
+    }
+
+    // BUSCA A SERIE PELA CATEGORIA
+    public List<Serie> buscarSerieCategoria(Categoria categoria) {
+        return serieRepository.findByGenero(categoria);
+    }
+
+    // BUSCA SOMENTE AS SERIES QUE CONTENHAM NO MAXIMO, AS TEMPORADAS QUE FOI PASSADO POR PARÂMETRO
+    public List<Serie> buscarSeriacMaxTemporada(Integer tempordada) {
+        return serieRepository.seriesporTemporadaeAvaliacao(tempordada);
+    }
+
+    // RETORNA TODOS OS EPISODEOS DA SERIE
+    public List<Episodio> episodeodaSerie(Serie serie) {
+        return episodeoRepository.findBySerie(serie);
+    }
+
+    public List<Episodio> top5Episodeo(Serie serie){
+        return episodeoRepository.top5EpisodeoPorSerie(serie);
+    }
+
+    public Map<Integer ,List<Episodio>> top5EpisodeoTemporada(Serie serie){
+        List<Episodio> todosEpisodios = episodeoRepository.findBySerie(serie);
+
+        // PRECISO ENTENDER AINDA!
+        return todosEpisodios.stream()
+                .collect(Collectors.groupingBy(
+                        Episodio::getNumerotemporada,
+                        Collectors.collectingAndThen(
+                                Collectors.toList(),
+                                lista -> lista.stream()
+                                        .sorted(Comparator.comparing(Episodio::getAvaliacao).reversed())
+                                        .limit(5)
+                                        .toList()
+                        )
+                ));
+    }
+}

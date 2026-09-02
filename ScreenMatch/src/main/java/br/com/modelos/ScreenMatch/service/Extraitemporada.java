@@ -16,7 +16,7 @@ public class Extraitemporada {
 
     private static ConverteDados converte = new ConverteDados();
 
-    public static List<DateTemporada> Extraitemporada(DataSerie dataserie)throws Exception {
+    public static List<DateTemporada> Extraitemporada(DataSerie dataserie) throws Exception {
         List<DateTemporada> temporadas = new ArrayList<>();
         for (int i = 1; i <= dataserie.totalTemperodas(); i++) {
             String json2 = ConsumoAPI.ObterDados(ENDERECO1 + dataserie.titulo().replace(" ", "+") + "&season=" + i + ENDERECO2 + CHAVE);

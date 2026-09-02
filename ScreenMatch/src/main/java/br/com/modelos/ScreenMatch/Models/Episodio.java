@@ -6,6 +6,7 @@ import jakarta.persistence.*;
 import java.time.DateTimeException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+
 @Entity
 public class Episodio {
     @Id
@@ -19,12 +20,12 @@ public class Episodio {
     @Transient
     private DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
-//    Muitos episodeos para uma serie
+    //    Muitos episodeos para uma serie
     @ManyToOne
-    @JoinColumn(name ="id_serie")
+    @JoinColumn(name = "id_serie")
     private Serie serie;
 
-    public Episodio(){
+    public Episodio() {
 
     }
 

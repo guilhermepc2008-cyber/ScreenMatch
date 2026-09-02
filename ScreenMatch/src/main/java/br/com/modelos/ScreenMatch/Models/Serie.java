@@ -30,18 +30,17 @@ public class Serie {
     private String poster;
     private String sinopse;
     // Uma serie tem muitos episdeos
-    @OneToMany(mappedBy =  "serie", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
-    private  List<Episodio> episodios = new ArrayList<>();
+    @OneToMany(mappedBy = "serie", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
+    private List<Episodio> episodios = new ArrayList<>();
     @Transient
-    private  List<DateTemporada> temporadas = new ArrayList<>();
+    private List<DateTemporada> temporadas = new ArrayList<>();
 
 
     public Serie() {
     }
 
 
-
-    public Serie(DataSerie dadosSerie) throws Exception{
+    public Serie(DataSerie dadosSerie) throws Exception {
         this.titulo = dadosSerie.titulo();
         this.totalTemporadas = dadosSerie.totalTemperodas();
         this.avaliacao = OptionalDouble.of(Double.valueOf(dadosSerie.avaliacao())).orElse(0.0);
@@ -54,7 +53,7 @@ public class Serie {
         episodios = temporadas.stream()
                 .flatMap(t -> t.episodeos()
                         .stream()
-                        .map(e -> new Episodio(t.NumeroTemperoda(),e)))
+                        .map(e -> new Episodio(t.NumeroTemperoda(), e)))
                 .collect(Collectors.toList());
 
         episodios.forEach(e -> e.setSerie(this));
