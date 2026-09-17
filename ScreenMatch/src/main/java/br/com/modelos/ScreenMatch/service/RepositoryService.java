@@ -85,20 +85,13 @@ public class RepositoryService {
         return episodeoRepository.top5EpisodeoPorSerie(serie);
     }
 
-    public Map<Integer ,List<Episodio>> top5EpisodeoTemporada(Serie serie){
+    public Map<Integer ,List<Episodio>> top5EpisodeoTemporada(Serie serie) {
         List<Episodio> todosEpisodios = episodeoRepository.findBySerie(serie);
 
-        // PRECISO ENTENDER AINDA!
-        return todosEpisodios.stream()
-                .collect(Collectors.groupingBy(
-                        Episodio::getNumerotemporada,
-                        Collectors.collectingAndThen(
-                                Collectors.toList(),
-                                lista -> lista.stream()
-                                        .sorted(Comparator.comparing(Episodio::getAvaliacao).reversed())
-                                        .limit(5)
-                                        .toList()
-                        )
-                ));
+
+        return todosEpisodios.stream().collect(Collectors.groupingBy(
+                Episodio::getNumerotemporada, Collectors.collectingAndThen(Collectors.toList(), lista -> lista.stream().
+                        sorted(Comparator.comparing(Episodio::getAvaliacao).reversed()).limit(5).toList())
+        ));
     }
 }

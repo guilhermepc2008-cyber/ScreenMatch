@@ -248,9 +248,6 @@ public class Principal2 {
             episodios.forEach(System.out::println);
         });
 
-
-
-
     }
 
 
