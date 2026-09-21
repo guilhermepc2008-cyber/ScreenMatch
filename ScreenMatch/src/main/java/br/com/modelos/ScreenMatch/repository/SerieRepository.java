@@ -1,10 +1,9 @@
-package br.com.modelos.ScreenMatch.repositey;
+package br.com.modelos.ScreenMatch.repository;
 
-import br.com.modelos.ScreenMatch.Models.Categoria;
-import br.com.modelos.ScreenMatch.Models.Serie;
+import br.com.modelos.ScreenMatch.models.Categoria;
+import br.com.modelos.ScreenMatch.models.entity.Serie;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
-import org.springframework.data.jpa.repository.query.JpqlQueryBuilder;
 import org.springframework.data.repository.query.Param;
 
 import java.util.List;

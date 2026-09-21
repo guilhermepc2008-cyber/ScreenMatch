@@ -1,14 +1,14 @@
-package br.com.modelos.ScreenMatch.Models;
+package br.com.modelos.ScreenMatch.models.entity;
 
 
-import br.com.modelos.ScreenMatch.service.ConsultaChatGPT;
+import br.com.modelos.ScreenMatch.models.Categoria;
+import br.com.modelos.ScreenMatch.models.dto.DataSerie;
+import br.com.modelos.ScreenMatch.models.dto.DateTemporada;
 import br.com.modelos.ScreenMatch.service.ConsultaMyMemory;
 import br.com.modelos.ScreenMatch.service.Extraitemporada;
 import jakarta.persistence.*;
 
-import javax.naming.Name;
 import java.util.ArrayList;
-import java.util.Comparator;
 import java.util.List;
 import java.util.OptionalDouble;
 import java.util.stream.Collectors;
@@ -120,6 +120,10 @@ public class Serie {
 
     public void setSinopse(String sinopse) {
         this.sinopse = sinopse;
+    }
+
+    public List<Episodio> getEpisodios() {
+        return episodios;
     }
 
     @Override

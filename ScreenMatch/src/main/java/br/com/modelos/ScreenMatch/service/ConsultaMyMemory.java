@@ -1,8 +1,7 @@
 package br.com.modelos.ScreenMatch.service;
 
-import br.com.modelos.ScreenMatch.Models.Dadosresponse;
+import br.com.modelos.ScreenMatch.models.dto.Dadosresponse;
 
-import java.net.URL;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 

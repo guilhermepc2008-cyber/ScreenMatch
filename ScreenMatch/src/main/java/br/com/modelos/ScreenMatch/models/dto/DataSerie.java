@@ -1,4 +1,4 @@
-package br.com.modelos.ScreenMatch.Models;
+package br.com.modelos.ScreenMatch.models.dto;
 
 
 import com.fasterxml.jackson.annotation.JsonAlias;

@@ -1,7 +1,7 @@
 package br.com.modelos.ScreenMatch.service;
 
-import br.com.modelos.ScreenMatch.Models.DataSerie;
-import br.com.modelos.ScreenMatch.Models.DateTemporada;
+import br.com.modelos.ScreenMatch.models.dto.DataSerie;
+import br.com.modelos.ScreenMatch.models.dto.DateTemporada;
 
 import java.util.ArrayList;
 import java.util.List;

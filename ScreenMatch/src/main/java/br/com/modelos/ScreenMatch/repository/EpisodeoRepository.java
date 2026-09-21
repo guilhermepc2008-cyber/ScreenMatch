@@ -1,12 +1,11 @@
-package br.com.modelos.ScreenMatch.repositey;
+package br.com.modelos.ScreenMatch.repository;
 
-import br.com.modelos.ScreenMatch.Models.Episodio;
-import br.com.modelos.ScreenMatch.Models.Serie;
+import br.com.modelos.ScreenMatch.models.entity.Episodio;
+import br.com.modelos.ScreenMatch.models.entity.Serie;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 

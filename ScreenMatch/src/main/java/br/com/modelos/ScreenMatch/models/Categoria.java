@@ -1,4 +1,4 @@
-package br.com.modelos.ScreenMatch.Models;
+package br.com.modelos.ScreenMatch.models;
 
 public enum Categoria {
     AÇÃO("Action", "Ação"),

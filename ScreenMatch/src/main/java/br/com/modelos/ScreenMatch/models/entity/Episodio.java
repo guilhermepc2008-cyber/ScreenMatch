@@ -1,6 +1,6 @@
-package br.com.modelos.ScreenMatch.Models;
+package br.com.modelos.ScreenMatch.models.entity;
 
-import com.fasterxml.jackson.annotation.JsonAlias;
+import br.com.modelos.ScreenMatch.models.dto.DataEpisodeo;
 import jakarta.persistence.*;
 
 import java.time.DateTimeException;
@@ -27,6 +27,19 @@ public class Episodio {
 
     public Episodio() {
 
+    }
+
+
+    public Long getId_episodeo() {
+        return id_episodeo;
+    }
+
+    public void setId_episodeo(Long id_episodeo) {
+        this.id_episodeo = id_episodeo;
+    }
+
+    public Serie getSerie() {
+        return serie;
     }
 
     public Episodio(Integer integer, DataEpisodeo d) {

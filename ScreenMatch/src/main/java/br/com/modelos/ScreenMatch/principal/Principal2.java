@@ -1,6 +1,9 @@
 package br.com.modelos.ScreenMatch.principal;
 
-import br.com.modelos.ScreenMatch.Models.*;
+import br.com.modelos.ScreenMatch.models.*;
+import br.com.modelos.ScreenMatch.models.dto.DataSerie;
+import br.com.modelos.ScreenMatch.models.entity.Episodio;
+import br.com.modelos.ScreenMatch.models.entity.Serie;
 import br.com.modelos.ScreenMatch.service.ConsumoAPI;
 import br.com.modelos.ScreenMatch.service.ConverteDados;
 import br.com.modelos.ScreenMatch.service.RepositoryService;
