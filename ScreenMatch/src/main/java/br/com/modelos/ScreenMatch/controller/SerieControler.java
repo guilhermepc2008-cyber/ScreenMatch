@@ -18,19 +18,11 @@ public class SerieControler {
 
     @GetMapping("/series")
     public ResponseEntity<List<SerieDTO>> obterSeries(){
-        return ResponseEntity.ok(repository.listarSerie().stream().map(s -> new SerieDTO(s.getId(),
-                s.getTitulo(),
-                s.getTotalTemporadas(),
-                s.getAvaliacao(),
-                s.getGenero(),
-                s.getAtores(),
-                s.getPoster(),
-                s.getSinopse()
-
-
-        )).toList());
+        return ResponseEntity.ok(repository.listarSerie());
 
     }
+
+
 
 
 
