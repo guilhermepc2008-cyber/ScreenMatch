@@ -3,9 +3,9 @@ package br.com.modelos.ScreenMatch.models.dto;
 import java.time.LocalDate;
 
 public record EpisodeoDTO( Long id_episodeo,
-         Integer numerotemporada,
+         Integer numeroTemporada,
          String title,
-         Integer NumeroEpisodeo,
+         Integer numeroEpisodeo,
          double avaliacao,
-         LocalDate DataLancamento) {
+         LocalDate dataLancamento) {
 }

@@ -25,8 +25,8 @@ public class SerieControler {
                 s.getGenero(),
                 s.getAtores(),
                 s.getPoster(),
-                s.getSinopse(),
-                s.getEpisodios().stream().map(e -> new EpisodeoDTO(e.getId_episodeo(),e.getNumerotemporada(), e.getTitle(), e.getNumeroEpisodeo(), e.getAvaliacao(), e.getDataLancamento())).toList()
+                s.getSinopse()
+
 
         )).toList());
 

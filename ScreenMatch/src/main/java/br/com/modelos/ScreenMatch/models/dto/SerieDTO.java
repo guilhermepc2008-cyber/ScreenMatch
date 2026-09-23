@@ -13,6 +13,5 @@ public record SerieDTO(Long id, String titulo,
                        Categoria genero,
                        String atores,
                        String poster,
-                       String sinopse,
-                       List<EpisodeoDTO> episdeos) {
+                       String sinopse) {
 }
