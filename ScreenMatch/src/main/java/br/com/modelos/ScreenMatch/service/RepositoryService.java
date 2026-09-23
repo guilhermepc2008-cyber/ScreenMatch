@@ -73,8 +73,18 @@ public class RepositoryService {
     }
 
     // APRESENTA AS TOP 10 MELHORES SERIES
-    public List<Serie> apresentarTop10() {
-        return serieRepository.top10Series();
+    public List<SerieDTO> apresentarTop5() {
+        return serieRepository.top5eries().stream().map(s -> new SerieDTO(s.getId(),
+                s.getTitulo(),
+                s.getTotalTemporadas(),
+                s.getAvaliacao(),
+                s.getGenero(),
+                s.getAtores(),
+                s.getPoster(),
+                s.getSinopse()
+
+
+        )).toList();
     }
 
     // BUSCA A SERIE PELA CATEGORIA

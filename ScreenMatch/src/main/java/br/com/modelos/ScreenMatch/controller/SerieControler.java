@@ -22,6 +22,11 @@ public class SerieControler {
 
     }
 
+    @GetMapping("/series/top5")
+    public ResponseEntity<List<SerieDTO>> obterTop5Series(){
+        ResponseEntity.ok(repository.apresentarTop5());
+    }
+
 
 
 
