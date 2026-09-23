@@ -49,17 +49,7 @@ public class RepositoryService {
 
     // RETORNA TODAS AS SERIES
     public List<SerieDTO> listarSerie() {
-        return serieRepository.findAll().stream().map(s -> new SerieDTO(s.getId(),
-                s.getTitulo(),
-                s.getTotalTemporadas(),
-                s.getAvaliacao(),
-                s.getGenero(),
-                s.getAtores(),
-                s.getPoster(),
-                s.getSinopse()
-
-
-        )).toList();
+        return converteDTO(serieRepository.findAll());
     }
 
     // BUSCA UMA LISTA QUE CONTENHA O NOME DE DETERMINADO AUTOR
@@ -74,17 +64,7 @@ public class RepositoryService {
 
     // APRESENTA AS TOP 10 MELHORES SERIES
     public List<SerieDTO> apresentarTop5() {
-        return serieRepository.top5eries().stream().map(s -> new SerieDTO(s.getId(),
-                s.getTitulo(),
-                s.getTotalTemporadas(),
-                s.getAvaliacao(),
-                s.getGenero(),
-                s.getAtores(),
-                s.getPoster(),
-                s.getSinopse()
-
-
-        )).toList();
+        return converteDTO(serieRepository.top5eries());
     }
 
     // BUSCA A SERIE PELA CATEGORIA
@@ -114,5 +94,20 @@ public class RepositoryService {
                 Episodio::getNumerotemporada, Collectors.collectingAndThen(Collectors.toList(), lista -> lista.stream().
                         sorted(Comparator.comparing(Episodio::getAvaliacao).reversed()).limit(5).toList())
         ));
+    }
+
+    private List<SerieDTO> converteDTO(List<Serie> lista){
+        return lista.stream().map(s -> new SerieDTO(s.getId(),
+                s.getTitulo(),
+                s.getTotalTemporadas(),
+                s.getAvaliacao(),
+                s.getGenero(),
+                s.getAtores(),
+                s.getPoster(),
+                s.getSinopse()
+
+
+        )).toList();
+
     }
 }
