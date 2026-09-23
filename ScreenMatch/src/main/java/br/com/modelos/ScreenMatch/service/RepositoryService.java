@@ -1,6 +1,7 @@
 package br.com.modelos.ScreenMatch.service;
 
 import br.com.modelos.ScreenMatch.models.Categoria;
+import br.com.modelos.ScreenMatch.models.dto.SerieDTO;
 import br.com.modelos.ScreenMatch.models.entity.Episodio;
 import br.com.modelos.ScreenMatch.models.entity.Serie;
 import br.com.modelos.ScreenMatch.repository.EpisodeoRepository;
@@ -47,8 +48,18 @@ public class RepositoryService {
     }
 
     // RETORNA TODAS AS SERIES
-    public List<Serie> listarSerie() {
-        return serieRepository.findAll();
+    public List<SerieDTO> listarSerie() {
+        return serieRepository.findAll().stream().map(s -> new SerieDTO(s.getId(),
+                s.getTitulo(),
+                s.getTotalTemporadas(),
+                s.getAvaliacao(),
+                s.getGenero(),
+                s.getAtores(),
+                s.getPoster(),
+                s.getSinopse()
+
+
+        )).toList();
     }
 
     // BUSCA UMA LISTA QUE CONTENHA O NOME DE DETERMINADO AUTOR
