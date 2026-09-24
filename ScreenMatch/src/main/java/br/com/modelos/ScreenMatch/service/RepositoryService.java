@@ -100,6 +100,17 @@ public class RepositoryService {
         return converteDTO(serieRepository.lancamentoSeries());
     }
 
+    public SerieDTO buscarSerieId(Long id){
+        Optional<Serie> serie = serieRepository.findById(id);
+        if(serie.isPresent()){
+             SerieDTO serieDTO = new SerieDTO(serie.get().getId(), serie.get().getTitulo(), serie.get().getTotalTemporadas(),
+                    serie.get().getAvaliacao(), serie.get().getGenero(), serie.get().getAtores(), serie.get().getPoster(), serie.get().getSinopse());
+            return serieDTO;
+
+        }
+        throw new RuntimeException("ERRO, ID NÃO ENCONTRADO");
+    }
+
     private List<SerieDTO> converteDTO(List<Serie> lista){
         return lista.stream().map(s -> new SerieDTO(s.getId(),
                 s.getTitulo(),
