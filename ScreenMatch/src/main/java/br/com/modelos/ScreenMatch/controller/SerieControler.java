@@ -29,6 +29,12 @@ public class SerieControler {
         return ResponseEntity.ok(repository.apresentarTop5());
     }
 
+    @GetMapping("/lancamentos")
+    public ResponseEntity<List<SerieDTO>> obterLancamentos(){
+        return ResponseEntity.ok(repository.lancamentosSeries());
+    }
+
+
 
 
 

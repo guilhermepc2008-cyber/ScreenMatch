@@ -96,6 +96,10 @@ public class RepositoryService {
         ));
     }
 
+    public List<SerieDTO> lancamentosSeries(){
+        return converteDTO(serieRepository.lancamentoSeries());
+    }
+
     private List<SerieDTO> converteDTO(List<Serie> lista){
         return lista.stream().map(s -> new SerieDTO(s.getId(),
                 s.getTitulo(),

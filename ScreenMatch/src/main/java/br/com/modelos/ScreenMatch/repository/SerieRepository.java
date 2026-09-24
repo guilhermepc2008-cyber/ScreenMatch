@@ -34,9 +34,13 @@ public interface SerieRepository extends JpaRepository<Serie, Long> {
 
     List<Serie> findByGenero(Categoria categoria);
 
-    @Query("select s from Serie s WHERE s.totalTemporadas <= :numeroTemporada And s.avaliacao >= 8.5")
+    @Query("select s from Serie s  WHERE s.totalTemporadas <= :numeroTemporada And s.avaliacao >= 8.5")
     List<Serie> seriesporTemporadaeAvaliacao(@Param("numeroTemporada") Integer numeroTemporada);
 
+    @Query("SELECT s FROM Serie s JOIN s.episodios e GROUP BY s.id ORDER BY MAX(e.dataLancamento) DESC")
+    List<Serie> lancamentoSeries();
+
+    List<Serie> findTop5ByOrderByEpisodiosDataLancamentoDesc();
 
 
 }

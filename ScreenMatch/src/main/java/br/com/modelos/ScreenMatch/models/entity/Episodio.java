@@ -14,9 +14,9 @@ public class Episodio {
     private Long id_episodeo;
     private Integer numerotemporada;
     private String title;
-    private Integer NumeroEpisodeo;
+    private Integer numeroEpisodeo;
     private double avaliacao;
-    private LocalDate DataLancamento;
+    private LocalDate dataLancamento;
     @Transient
     private DateTimeFormatter f = DateTimeFormatter.ofPattern("dd/MM/yyyy");
 
@@ -45,7 +45,7 @@ public class Episodio {
     public Episodio(Integer integer, DataEpisodeo d) {
         this.numerotemporada = integer;
         this.title = d.title();
-        this.NumeroEpisodeo = d.NumeroEpisodeo();
+        this.numeroEpisodeo = d.NumeroEpisodeo();
         try {
             this.avaliacao = Double.parseDouble(d.avaliacao());
         } catch (NumberFormatException e) {
@@ -53,9 +53,9 @@ public class Episodio {
         }
 
         try {
-            this.DataLancamento = LocalDate.parse(d.DataLancamento());
+            this.dataLancamento = LocalDate.parse(d.DataLancamento());
         } catch (DateTimeException e) {
-            this.DataLancamento = null;
+            this.dataLancamento = null;
         }
 
 
@@ -82,11 +82,11 @@ public class Episodio {
     }
 
     public Integer getNumeroEpisodeo() {
-        return NumeroEpisodeo;
+        return numeroEpisodeo;
     }
 
     public void setNumeroEpisodeo(Integer numeroEpisodeo) {
-        NumeroEpisodeo = numeroEpisodeo;
+        numeroEpisodeo = numeroEpisodeo;
     }
 
     public double getAvaliacao() {
@@ -98,20 +98,20 @@ public class Episodio {
     }
 
     public LocalDate getDataLancamento() {
-        return DataLancamento;
+        return dataLancamento;
     }
 
     public void setDataLancamento(LocalDate dataLancamento) {
-        DataLancamento = dataLancamento;
+        dataLancamento = dataLancamento;
     }
 
     @Override
     public String toString() {
         return String.format("Temporada %02d | Episódio %02d - %-25s | Avaliação: %.1f | Lançamento: %s",
                 numerotemporada,
-                NumeroEpisodeo,
+                numeroEpisodeo,
                 "\"" + title + "\"",
                 avaliacao,
-                DataLancamento);
+               dataLancamento);
     }
 }

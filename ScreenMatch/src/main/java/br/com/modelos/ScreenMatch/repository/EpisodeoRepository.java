@@ -18,7 +18,7 @@ public interface EpisodeoRepository extends JpaRepository<Episodio, Long> {
     @Query("select e from Episodio e where e.serie = :serie order by e.avaliacao limit 5")
     List<Episodio> top5EpisodeoPorSerie(@Param("serie") Serie serie);
 
-    @Query("select e from Episodio e where e.serie = :serie and YEAR(e.DataLancamento) > :ano")
+    @Query("select e from Episodio e where e.serie = :serie and YEAR(e.dataLancamento) > :ano")
     List<Episodio> buscarEpisodiosLancadosApos(@Param("serie") Serie serie,@Param("ano") int ano);
 
 
