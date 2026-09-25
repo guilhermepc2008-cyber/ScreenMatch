@@ -30,6 +30,9 @@ public class Episodio {
     }
 
 
+
+
+
     public Long getId_episodeo() {
         return id_episodeo;
     }

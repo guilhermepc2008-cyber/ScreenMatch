@@ -1,6 +1,7 @@
 package br.com.modelos.ScreenMatch.service;
 
 import br.com.modelos.ScreenMatch.models.Categoria;
+import br.com.modelos.ScreenMatch.models.dto.EpisodeoDTO;
 import br.com.modelos.ScreenMatch.models.dto.SerieDTO;
 import br.com.modelos.ScreenMatch.models.entity.Episodio;
 import br.com.modelos.ScreenMatch.models.entity.Serie;
@@ -108,8 +109,21 @@ public class RepositoryService {
             return serieDTO;
 
         }
-        throw new RuntimeException("ERRO, ID NÃO ENCONTRADO");
+        return null;
     }
+
+
+    public List<EpisodeoDTO> obterTodasTemporadas(Long id) {
+        Optional<Serie> serie = serieRepository.findById(id);
+        if (serie.isPresent()) {
+            return serie.get().getEpisodios().stream()
+                    .map(e -> new EpisodeoDTO(e.getNumerotemporada(), e.getTitle(), e.getNumeroEpisodeo()))
+                    .toList();
+        }
+        return null;
+    }
+
+  
 
     private List<SerieDTO> converteDTO(List<Serie> lista){
         return lista.stream().map(s -> new SerieDTO(s.getId(),
@@ -125,4 +139,5 @@ public class RepositoryService {
         )).toList();
 
     }
+
 }
