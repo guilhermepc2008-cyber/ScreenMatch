@@ -63,15 +63,22 @@ main {
 .lista {
     list-style-type: none;
     margin: 1em 0;
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-
-    gap: 1em;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1.5em;
 }
 
 .lista li img {
     width: 300px;
     height: 444px;
+    border-radius: 4px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.lista li img:hover {
+    transform: scale(1.05);
 }
 
 .pesquisa {
@@ -82,8 +89,6 @@ main {
 @media screen and (max-width: 1600px) {
     .lista {
         overflow: hidden;
-        overflow-x: scroll;
+        overflow-x: auto;
     }
-
-
 }
