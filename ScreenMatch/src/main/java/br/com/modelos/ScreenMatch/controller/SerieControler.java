@@ -45,6 +45,13 @@ public class SerieControler {
         return ResponseEntity.ok(repository.obterTodasTemporadas(id));
     }
 
+    @GetMapping("/{id}/temporadas/{id_temporada}")
+    public ResponseEntity<List<EpisodeoDTO>> listarEpisodeoTemporada(@PathVariable Long id,
+                                                                     @PathVariable Integer id_temporada){
+        return ResponseEntity.ok(repository.obterTempordadaEspecifica(id, id_temporada));
+    }
+
+
 
 
 

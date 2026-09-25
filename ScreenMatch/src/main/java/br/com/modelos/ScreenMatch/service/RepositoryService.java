@@ -140,4 +140,13 @@ public class RepositoryService {
 
     }
 
+    public List<EpisodeoDTO> obterTempordadaEspecifica(Long id, Integer id_temporada ) {
+        Optional<Serie> serie = serieRepository.findById(id);
+        if (serie.isPresent()) {
+            return serie.get().getEpisodios().stream().filter(e -> e.getNumerotemporada() == id_temporada)
+                    .map(e -> new EpisodeoDTO(e.getNumerotemporada(), e.getTitle(), e.getNumeroEpisodeo()))
+                    .toList();
+        }
+        return null;
+    }
 }
