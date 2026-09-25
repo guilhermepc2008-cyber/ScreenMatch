@@ -69,8 +69,8 @@ public class RepositoryService {
     }
 
     // BUSCA A SERIE PELA CATEGORIA
-    public List<Serie> buscarSerieCategoria(Categoria categoria) {
-        return serieRepository.findByGenero(categoria);
+    public List<SerieDTO> buscarSerieCategoria(Categoria categoria) {
+        return converteDTO(serieRepository.findByGenero(categoria));
     }
 
     // BUSCA SOMENTE AS SERIES QUE CONTENHAM NO MAXIMO, AS TEMPORADAS QUE FOI PASSADO POR PARÂMETRO

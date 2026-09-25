@@ -1,5 +1,6 @@
 package br.com.modelos.ScreenMatch.controller;
 
+import br.com.modelos.ScreenMatch.models.Categoria;
 import br.com.modelos.ScreenMatch.models.dto.EpisodeoDTO;
 import br.com.modelos.ScreenMatch.models.dto.SerieDTO;
 import br.com.modelos.ScreenMatch.models.entity.Serie;
@@ -49,6 +50,12 @@ public class SerieControler {
     public ResponseEntity<List<EpisodeoDTO>> listarEpisodeoTemporada(@PathVariable Long id,
                                                                      @PathVariable Integer id_temporada){
         return ResponseEntity.ok(repository.obterTempordadaEspecifica(id, id_temporada));
+    }
+
+    @GetMapping("/categoria/{nomeCategoria}")
+    public ResponseEntity<List<SerieDTO>> obterSerieCategoria(@PathVariable String nomeCategoria){
+        Categoria categoria = Categoria.encontrarENum(nomeCategoria);
+        return ResponseEntity.ok(repository.buscarSerieCategoria(categoria));
     }
 
 
